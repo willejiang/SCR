@@ -1,0 +1,19 @@
+# Local debug screenshots
+screen*.png
+dialog_crop*.png
+
+# Temporary Colab cell snippets
+colab_cell_*.txt
+
+# Large weight files are distributed through GitHub Releases.
+models/*/adapter_model.safetensors
+
+# Timing-only artifact
+models/gsm_plain_lora_test/
+
+# Python / build noise
+__pycache__/
+*.pyc
+*.log
+main.aux
+main.out

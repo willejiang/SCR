@@ -1,0 +1,22 @@
+{
+  "task": "gsm_plain",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "train_examples": 200,
+  "epochs": 1,
+  "max_len": 384,
+  "batch_size": 1,
+  "grad_accum": 16,
+  "lr": 0.0001,
+  "total_steps": 13,
+  "elapsed_s": 85.0,
+  "history": [
+    {
+      "step": 13,
+      "epoch": 1,
+      "loss": 0.66,
+      "lr": 0.0,
+      "elapsed_s": 84.4,
+      "steps_per_s": 0.154
+    }
+  ]
+}

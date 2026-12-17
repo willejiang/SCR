@@ -1,0 +1,657 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\title{Structured Concept Records: Lossless Sentence Translation,\\ Concept-Level Chain-of-Thought, and Interruption-Resilient Reasoning}
+\author{Structured Concept Project\\
+Technical Report\\
+\texttt{December 2026}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Autoregressive language models reason by emitting tokens. Many of those tokens are
+function words that carry little reasoning content; token-level reinforcement
+learning therefore spends capacity on low-value decisions, and truncation can
+waste a budget before a meaningful phrase is completed. Continuous latent
+reasoning replaces tokens with hidden vectors, but the resulting units are
+unstructured and can be difficult to inspect or translate; sentence-level concept
+models operate at a much coarser granularity and compress a sentence into a
+single embedding. We propose \emph{Structured Concept Records} (SCRs), a
+recursive, typed concept format with a head, typed argument and modifier slots,
+and child clauses. The format is lossless by construction: rendering its leaves
+recovers the original text. We describe a first instantiation using
+dependency-derived span markup, and a training and evaluation protocol for
+(i) bidirectional sentence--SCR translation, (ii) SCR-formatted chain-of-thought
+on GSM8K, and (iii) continuation after an additional input is inserted into the
+middle of an SCR reasoning chain. We report preliminary results with a 0.5B
+Qwen model trained by LoRA. On the round-trip task the model reaches 86.5\%
+sentence-yield exactness on encoding, 91.5\% exact decoding (BLEU 0.994), and
+74.0\% format-valid tagged encodings. On GSM8K, SCR chain-of-thought matches a
+plain token-level CoT baseline within 0.7 points (30.2\% versus 30.9\% exact
+answer accuracy) while using 36.3 more generated tokens on average. On a
+synthetic operation-tracking task, the model continues an SCR chain after an
+inserted instruction with 99.0\% answer accuracy and 100\% tag validity. The
+pilot is intentionally a feasibility study: it uses a
+symbolic, parser-derived concept format, not yet a learned semantic or discrete
+latent code. We conclude with the main failure modes and a concrete path toward
+learned concept units and concept-level reinforcement learning.
+\end{abstract}
+
+\section{Introduction}
+Large language models (LLMs) generate chain-of-thought (CoT) traces one token at
+a time. This interface is expressive and easy to supervise, but it conflates the
+content of reasoning with the surface form of language. In a token-level
+reinforcement-learning setup the state is the prompt plus generated tokens, the
+action is the next token, and the outcome reward is sparse and arrives at the
+end of the trajectory. Long traces contain many function words and punctuation
+whose contribution to the final answer is small, while a few content tokens
+require planning and carry most of the reasoning signal. If generation is
+truncated, an entire budget can be spent before a useful phrase is complete.
+The problem is not that function words are meaningless---negation, tense,
+quantifiers, and argument markers encode structure and meaning---but that their
+value per decision step is low for reasoning and they make token-level credit
+assignment noisy.
+
+Two existing directions trade away different parts of this interface.
+Continuous latent reasoning, exemplified by Coconut, feeds the last hidden state
+back as the next input instead of decoding a word. This removes the discrete
+token bottleneck, but the units are unstructured hidden vectors, and follow-up
+work reports that latent-only training is sensitive to design choices and that
+reinforcement learning directly in latent space is unstable
+\citep{hao2024coconut,shen2025codi,oz2025latent,deng2026latentgrpo}. At the
+other extreme, Large Concept Models (LCMs) assume that a concept is a sentence
+and perform autoregressive prediction in a sentence-embedding space
+\citep{barrault2024lcm}. This makes the unit semantic and language-agnostic, but
+the unit is a single vector, sentence boundaries are arbitrary, and fine-grained
+content must be recovered by a decoder.
+
+This report asks whether a middle ground is trainable: a \emph{structured}
+concept unit that is (a) richer than one vector, (b) interpretable enough to be
+rendered back to natural language, and (c) coarse enough to serve as a
+decision unit for reasoning. We formalize such a unit as a Structured Concept
+Record (SCR): a recursive record with a head, typed argument and modifier slots,
+and child clauses. A key design choice is that the instantiation is
+\emph{lossless}: every surface token appears exactly once, so encoding and
+decoding can be evaluated as an autoencoding task rather than as a paraphrase
+task. We use a dependency parser to insert typed span tags into sentences and
+train a small Qwen model to translate between ordinary sentences and SCR markup,
+to produce SCR-formatted GSM8K reasoning chains, and to continue an SCR chain
+after an inserted intervention. The contribution is a concrete, falsifiable
+pilot and a measurement protocol, not a claim of state-of-the-art reasoning.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item We formalize a recursive, typed, lossless concept-record interface and
+connect it to the original $n\times m\times k$ intuition: the axes become typed,
+variable-length, and recursive slots rather than a dense grid.
+\item We give a dependency-derived instantiation (SCR markup) with a fixed tag
+inventory and a deterministic encoder/decoder.
+\item We design a three-stage training and evaluation protocol: sentence--SCR
+autoencoding, SCR chain-of-thought, and interruption continuation.
+\item We report a preliminary empirical study with a 0.5B parameter Qwen model,
+including round-trip exactness, format validity, answer accuracy, and an
+analysis of failures.
+\end{itemize}
+
+\section{Related Work}
+
+\paragraph{Continuous and implicit reasoning.}
+Coconut treats the last hidden state as a ``continuous thought'' and feeds it
+back as the next input embedding \citep{hao2024coconut}. CODI compresses an
+explicit CoT teacher into a continuous student through self-distillation
+\citep{shen2025codi}; parallel variants reduce the sequential cost of
+continuous thoughts \citep{pccot2025}. The empirical picture is mixed: latent
+SFT is sensitive to curriculum and token-removal choices, latent RL is unstable,
+and observable latent patterns can appear in controls \citep{oz2025latent,
+deng2026latentgrpo,aswal2026observable}. Our work differs in keeping an
+explicit, inspectable unit structure; it can be combined with a continuous
+latent code, but the pilot first tests the format itself.
+
+\paragraph{Concept- and sentence-level language models.}
+LCM predicts concepts autoregressively in a sentence-embedding space, using
+SONAR embeddings and MSE, diffusion, or quantized generation
+\citep{barrault2024lcm}. Earlier sentence VAEs also encode an entire sentence
+into a distributed latent and decode from it \citep{bowman2016sentence}. These
+models establish that prediction in a semantic representation space is
+possible, but a single pooled vector loses fine-grained content and sentence
+boundaries are not a canonical unit. Our SCR is a multi-slot alternative that
+keeps a lossless surface yield.
+More recently, a concurrent line of work defines a concept as a set of
+semantically equivalent tokens and show that concept-level supervision improves
+semantic alignment \citep{zhang2026concepts}; this notion is complementary to
+our structural record and motivates replacing leaves by a learned concept code.
+
+\paragraph{Multi-token prediction and parallel output.}
+Multi-token prediction (MTP) predicts several future tokens from one position
+\citep{gloeckle2024mtp}; tensor-decomposed variants factorize the joint
+prediction \citep{tensormtp2024}, and recent work analyzes gradient interference
+between MTP heads \citep{teoh2026softmtp}. These methods are the direct
+quantitative baselines for any claim that a tensor-shaped output is useful:
+K parallel slots must be compared with K ordinary tokens and with K serialized
+concept codes at matched compute.
+
+\paragraph{Learned units and dynamic chunking.}
+Byte Latent Transformer segments bytes into patches using next-byte entropy
+\citep{pagnoni2025blt}, and H-Net learns content- and context-dependent
+segmentation end-to-end in a hierarchical model \citep{hwang2025hnet}. These
+works suggest that phrase-like units need not be defined by a parser. We use a
+parser-derived format as a controlled first instantiation and treat learned
+chunking as a boundary baseline.
+\paragraph{Vector-valued and discrete tokens.}
+Finite scalar quantization replaces vector quantizers with simple scalar codes
+\citep{mentzer2023fsq}; residual quantization produces hierarchical semantic IDs
+for generative retrieval \citep{rajput2023tiger}; multi-codebook tokenizers
+encode a unit with several codebook entries \citep{yu2025unitok}. A structured
+unit can therefore be represented as a small vector of discrete codes, making
+the policy's log-probability tractable for RL.
+\paragraph{Structured meaning and binding.}
+Frame semantics and Abstract Meaning Representation formalize predicates,
+roles, modifiers, and nested clauses as graphs or trees. Tensor product
+representations and vector symbolic architectures bind roles to fillers through
+outer products or related operations; slot attention learns interchangeable
+slots that compete for objects. These lines motivate typed slots and
+role--filler binding, and caution that a dense tensor shape alone does not
+guarantee that the axes are semantic or independent.
+\paragraph{Coarser decision units and credit assignment.}
+The options framework and semi-MDP formulations model temporally extended
+actions \citep{sutton1999options}. Process reward models score intermediate
+steps \citep{lightman2023prm}; action process reward models derive dense
+rewards from observed actions \citep{zhang2026actionprm}. A concept unit is an
+option-like action, and the interruption experiment is a direct test of whether
+such a unit supports continuation after new evidence.
+
+\section{Problem Formulation}
+
+Let $x = (x_1,\ldots,x_T)$ be a token sequence. A standard causal LM defines
+$p_\theta(x)=\prod_t p_\theta(x_t\mid x_{<t})$. A \emph{concept record} is a
+structured object $z$ whose surface yield is a token sequence. We write
+$E_\phi(x)$ for an encoder from text to records and $D_\psi(z)$ for a
+renderer. Losslessness means
+\begin{equation}
+  D_\psi(E_\phi(x)) = x
+\end{equation}
+up to a fixed normalization of whitespace, for every $x$ in the domain. The LM
+then models a sequence of units $p_\theta(z_1,\ldots,z_L\mid u)$ conditioned on
+an input $u$. If the unit is observable, the final answer is produced by
+$D_\psi$ or by a separate token decoder; if the unit is internal, $z_t$ is a
+latent state. The two cases have different truncation behavior, and we keep
+them separate in the protocol.
+
+The original $n\times m\times k$ intuition is useful as a specification of what
+a unit should contain, but a dense three-dimensional array is too rigid for
+language. It mixes three kinds of objects: token positions inside a head
+phrase, roles/types of modifiers, and a variable number of recursively embedded
+clauses. Our formulation turns the three axes into \emph{typed, ragged, recursive
+slots}. This retains the intended compositionality while allowing empty slots,
+variable arity, and child records that are themselves full records.
+
+\paragraph{Research questions.}
+\textbf{RQ1:} Can a small LM learn a lossless bidirectional mapping between
+ordinary sentences and structured records? \textbf{RQ2:} Does reasoning in
+structured-record form preserve task accuracy and remain translatable to
+natural language? \textbf{RQ3:} Can a structured chain continue coherently after
+an additional input is inserted in the middle?
+
+\section{Structured Concept Records}
+
+\subsection{Definition}
+A record is a tuple
+\begin{equation}
+  R=(h,A,M,C),
+\end{equation}
+where $h$ is a head span (the predicate or clause head), $A=\{(\rho,s)\}$ is a
+set of typed argument spans with role $\rho$, $M=\{(\mu,s)\}$ is a set of
+typed modifier spans, and $C=\{(r,R')\}$ is a list of child records with a
+relation $r$. The yield of $R$ is the concatenation of its head, argument,
+modifier, and child yields in their original surface order. In a serialized
+record, tags delimit the spans; the leaves remain the original tokens, so
+stripping tags is the decoder.
+
+\subsection{Dependency-derived instantiation}
+For the pilot we instantiate the record with span tags derived from a
+dependency parse. We use \texttt{en\_core\_web\_sm} with the tags in
+Table~\ref{tab:tags}. The tagger adds a \texttt{CL} span for a clause, a
+\texttt{CORE} span for the clause root, role spans for direct dependent
+subtrees, and nested \texttt{CL} spans for clause-like dependents. Function
+words that do not receive a role remain as raw leaves. Because every token is
+emitted exactly once, the mapping is lossless; the validity check strips tags
+and compares normalized whitespace.
+
+\begin{table}[t]
+\centering
+\small
+\caption{First-instantiation tag inventory and the corresponding dependency
+categories. The mapping is syntactic, not semantic; it is a controlled first
+step, not the final concept ontology.}
+\label{tab:tags}
+\begin{tabular}{ll}
+\toprule
+Tag & Dependency/role mapping \\
+\midrule
+\texttt{<CL>} & clause subtree (root, nested clause, or verb coordination)\\
+\texttt{<CORE>} & clause root token \\
+\texttt{<SUBJ>} & \texttt{nsubj}, \texttt{nsubjpass}, \texttt{csubj}, \texttt{expl}\\
+\texttt{<OBJ>} & \texttt{dobj}, \texttt{obj}, \texttt{iobj}, \texttt{dative}, \texttt{attr}\\
+\texttt{<IOBJ>} & \texttt{iobj}, \texttt{dative}\\
+\texttt{<MOD\_TIME>} & temporal prepositional phrase; temporal adverb\\
+\texttt{<MOD\_LOC>} & locative prepositional phrase; locative adverb\\
+\texttt{<MOD\_MANNER>} & manner adverb or \texttt{with}/\texttt{by} phrase\\
+\texttt{<MOD\_OTHER>} & remaining adjuncts and nominal modifiers\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{An example of a sentence and its lossless SCR markup. Stripping the
+tags recovers the sentence exactly. The tagger is intentionally shallow: a
+relative clause inside a subject is still left as part of the subject span in
+the pilot.}
+\label{tab:example}
+\begin{tabular}{p{0.95\linewidth}}
+\toprule
+\textbf{Sentence:} The cat sat on the mat because it was tired. \\
+\midrule
+\textbf{SCR:} \texttt{<CL><SUBJ>The cat</SUBJ> <CORE>sat</CORE>
+<MOD\_LOC>on the mat</MOD\_LOC> <CL>because <SUBJ>it</SUBJ>
+<CORE>was</CORE> <MOD\_OTHER>tired</MOD\_OTHER></CL>.</CL>} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why this is a concept unit and what it is not}
+An SCR is a record, not a learned semantic code: its leaves are local tokens
+and its tags are parser-derived. It is a useful first instantiation for three
+reasons. First, it makes the translation objective exact and falsifiable: we
+can measure whether a model can insert and remove structure without changing
+the sentence. Second, it exposes the information that a concept-level unit must
+retain, including function words, negation, and punctuation. Third, it creates a
+concrete interface for later replacement of leaves by discrete codes or a
+latent bottleneck: an encoder can compress the tagged record into a semantic
+vector or a small set of FSQ codes, and the decoder can render it back.
+
+The main differences from a genuine semantic concept space are important.
+The tagger is English-specific and syntactic; it does not represent tense,
+aspect, negation, or entity attributes as typed features; its predicate--argument
+structure is shallow; and the record still contains the full surface string.
+The experiment therefore tests the \emph{format and the training interface},
+not the hypothesis that a semantics-only representation improves reasoning.
+
+\section{Pilot Protocol}
+
+\subsection{Model and implementation}
+We use Qwen2.5-0.5B-Instruct, a small instruction-tuned model that fits a single
+40GB A100. We add the eighteen tag strings as special tokens, resize the
+embedding matrix, and train a LoRA adapter ($r=16$, $\alpha=32$, dropout 0.05)
+on all linear projections. The input and output embeddings and the LM head are
+trained as well, because the new tag tokens have no pretrained embedding. We
+use bfloat16, AdamW, learning rate $10^{-4}$, warmup 3\%, cosine decay, and
+gradient clipping 1.0. The training prompt is a chat template; the user message
+contains the task instruction and the system message identifies the SCR task.
+The cross-entropy loss is computed only on the target completion.
+
+\subsection{Data}
+For the round-trip task we sample 2,000 sentences from the WikiText-2 training
+split and 200 from the validation split, filtering to 5--40 words. Each sentence
+produces two examples (encode and decode), for 4,000 training and 400
+validation examples. For the reasoning task we use the GSM8K training split;
+we strip calculator annotations, split the reference reasoning into sentences,
+tag each sentence, and use the first 2,991 examples for training and 298 for
+testing. The example counts and sequence limits are summarized in
+Table~\ref{tab:data}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Pilot data and optimization settings. The labels are token-level
+targets; the concept-level unit is the sentence/clause record.}
+\label{tab:data}
+\begin{tabular}{lrr}
+\toprule
+ & Round-trip & GSM8K \\
+\midrule
+Training examples & 4,000 & 2,991 \\
+Validation/test examples & 400 & 298 \\
+Maximum sequence length & 512 & 768 \\
+Batch size $\times$ accumulation & $4 \times 4$ & $2 \times 8$ \\
+Epochs & 2 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tasks and prompts}
+\paragraph{T1: Bidirectional autoencoding.}
+For encoding, the prompt asks the model to rewrite the sentence as SCR markup
+while preserving every word and its order. For decoding, the prompt asks the
+model to remove all tags and reproduce the original sentence. We evaluate
+exact match after whitespace normalization, BLEU, tag balance, and whether the
+output uses only the allowed tag inventory. For encode, we report both the
+exact-match rate of the full tagged string and the exact-match rate of its
+sentence yield.
+
+\paragraph{T2: SCR chain-of-thought.}
+Given a GSM8K question, the model is asked to produce a sequence of SCR-tagged
+reasoning sentences followed by a line of the form \texttt{\#\#\#\# answer}. At
+evaluation we extract the final answer by the same rule and compare it with the
+gold answer. We also measure format validity and the length of the generated
+chain. As a baseline we fine-tune an otherwise identical model on the same
+GSM8K examples without tags. This isolates the effect of the intermediate
+format rather than the effect of fine-tuning.
+
+\paragraph{T3: Interruption continuation.}
+The intervention protocol is: (i) generate or provide an SCR prefix
+from the original chain; (ii) append an additional input at a unit boundary;
+(iii) ask the model to continue the chain and produce a final answer. The
+continuation is scored on (a) whether the generated continuation respects the
+tag grammar, (b) whether its natural-language yield is a coherent continuation,
+and (c) whether the final answer is correct. To make the effect of the
+intervention identifiable we also evaluate a synthetic operation-tracking task
+in which an inserted instruction deterministically changes the remaining
+operations. We train on 2,000 examples and evaluate 200 held-out examples, half
+with an insertion and half without. The results are reported in
+Section~\ref{sec:results}.
+
+\subsection{Metrics}
+For a generated SCR string $y$, we define
+$\mathrm{strip}(y)$ by deleting all tags and normalizing whitespace. For
+round-trip evaluation we compare $\mathrm{strip}(y)$ with the normalized
+original sentence $x$. We additionally apply a tag-balance checker and a
+length metric (tags add tokens, so any efficiency claim must account for them).
+For reasoning we report answer accuracy, the fraction of outputs that contain a
+parseable final answer, and the fraction whose SCR markup is balanced and uses
+only the allowed tag inventory. For continuation we report the same metrics
+on the intervened prompt, plus the difference from a no-intervention control.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Round-trip results}
+Table~\ref{tab:ae} summarizes the round-trip evaluation. The fine-tuned model
+learns the tag inventory and the two directions with high surface fidelity;
+decoding is generally easier than encoding. The remaining errors are
+concentrated in long sentences, quoted material, and non-projective or
+deeply nested parses. We discuss the failure modes in Section~\ref{sec:analysis}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Round-trip evaluation on 200 WikiText-2 validation sentences (400
+examples). Encode exact is computed both on the full tagged output and on its
+stripped sentence yield. Decode exact compares the produced sentence with the
+original. The fine-tuned model was trained for 500 optimizer steps (about eight
+minutes on one A100-40GB). We do not report a zero-shot base-model score
+because the 18 tag tokens have no pretrained embedding.}
+\label{tab:ae}
+\begin{tabular}{lr}
+\toprule
+Metric & LoRA SCR model \\
+\midrule
+Encode exact (tagged) & 0.220 \\
+Encode exact (stripped) & 0.865 \\
+Decode exact & 0.915 \\
+Decode BLEU & 0.994 \\
+Format-valid encode & 0.740 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Concept chain-of-thought}
+Table~\ref{tab:gsm} reports the GSM8K comparison. We report both a plain
+token-level CoT LoRA baseline and the SCR model. The main question is whether the
+intermediate format preserves accuracy at the same model size; a secondary
+question is how many tokens the format costs.
+With greedy decoding, the SCR model reaches 30.2\% exact answer accuracy and a
+parseable final answer on 99.0\% of test items, while only 61.4\% of generated
+chains have balanced tags. The gap between answer parseability and tag validity
+is consistent with the error analysis below: the model can produce useful
+content while occasionally breaking a closing tag. The plain-CoT baseline,
+trained on the same examples and with the same model, reaches 30.9\%, so the
+structured format preserves accuracy on this benchmark within noise. The price
+is length: SCR CoT uses 114.9 generated tokens per example versus 78.6 for the
+plain baseline, a 36.3-token overhead mainly due to the tag tokens themselves.
+
+\begin{table}[t]
+\centering
+\small
+\caption{GSM8K results (298 test examples, greedy decoding, 160 new-token
+limit). ``Parseable'' means a final numeric answer could be extracted;
+``format-valid'' means balanced tags using the allowed inventory.}
+\label{tab:gsm}
+\begin{tabular}{lrr}
+\toprule
+ & Plain CoT & SCR CoT \\
+\midrule
+Answer accuracy & 0.309 & 0.302 \\
+Parseable final answer & 1.000 & 0.990 \\
+Format-valid chain & --- & 0.614 \\
+Average generated tokens & 78.6 & 114.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interruption}
+The interruption study is the most direct test of the temporal-abstraction
+claim. At a high level, an ordinary token-level LM can also be interrupted; the
+question is whether a concept-level prefix provides a more robust state that
+can be resumed after a new instruction. We train the interruption model on the
+synthetic operation-tracking task (2,000 examples, two epochs, about 51 seconds
+on a G4 102GB runtime) and evaluate 200 held-out examples, half with an inserted
+instruction and half without. Table~\ref{tab:interrupt} reports accuracy, tag
+validity, and length. With an insertion, answer accuracy is 99.0\%; without an
+insertion it is 100\%. Every continuation has balanced tags. The model therefore
+learns the intended continuation behavior in this controlled setting. The task
+is synthetic and the training loss is very low (0.0002 on the last logged
+step), so the result is a feasibility check of the interface rather than
+evidence that concept-level reasoning is superior to token-level reasoning.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Synthetic interruption continuation: 100 inserted-input and 100
+no-insertion test examples. ``Valid tags'' means balanced tags using the allowed
+inventory.}
+\label{tab:interrupt}
+\begin{tabular}{lrr}
+\toprule
+ & Inserted input & No insertion \\
+\midrule
+Answer accuracy & 0.990 & 1.000 \\
+Valid tags & 1.000 & 1.000 \\
+Average generated tokens & 95.4 & 64.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analysis of failures}
+\label{sec:analysis}
+We observe four recurring error types. (1) \emph{Tag omissions}: the model
+reproduces the sentence but drops a closing tag or an entire modifier span.
+(2) \emph{Parser noise}: a non-projective or long sentence has a span that is
+not contiguous; the tagger leaves it raw, and the model may hallucinate a tag
+that the target did not contain. (3) \emph{Surface drift}: in decoding, the
+model occasionally changes a function word or a number; this is exactly the
+information-loss failure that a lossless format is meant to expose. (4)
+\emph{Prefix contamination}: after a long chain the model may continue with the
+style of the target rather than the content; the interruption setting makes
+this especially visible. These failures argue for a learned, robust encoder
+rather than for a larger parser alone.
+
+\section{Discussion and Limitations}
+The pilot supports a narrow, useful conclusion: a small LM can learn to emit
+and consume a typed, lossless sentential markup after a short LoRA run, and the
+format is compatible with chain-of-thought training. It does \emph{not} yet
+show that structured units improve reasoning: on GSM8K the SCR model is within
+noise of a plain CoT baseline, and its tags add 36.3 generated tokens on
+average. The interruption result is encouraging but comes from a synthetic,
+near-saturated task with a training loss of 0.0002; it should not be read as a
+general claim about concept-level reasoning. The current format is symbolic,
+parser-derived, English-specific, and not compressed; it therefore inherits
+both the parser's errors and the token cost of its tags. The 0.5B model is
+also a weak reasoner, so GSM8K accuracy should be read as a feasibility signal,
+not a capability claim.
+
+There are three natural next steps. First, replace the surface leaves with a
+learned bottleneck: encode a record into a small set of continuous slots or
+finite scalar codes and decode back to text. This turns the format into a genuine
+structured concept code and makes the unit-level policy's log-probability
+tractable. Second, enrich the slot ontology with tense, polarity, quantifiers,
+and entity attributes; cross-lingual evaluation is a strong test of whether the
+unit is semantic rather than syntactic. Third, train the model with
+concept-level reinforcement learning on tasks where token-level RL has a long
+horizon, and compare truncation curves, credit-assignment variance, and
+interruption recovery. The natural next falsification test is to compare a
+concept-level prefix with a token-level prefix on harder, natural insertions; if
+the concept prefix is no more resumable than the token prefix, the temporal
+abstraction argument does not hold.
+
+\section{Conclusion}
+We presented Structured Concept Records, a recursive typed concept interface
+between natural language and concept-level reasoning, together with a lossless
+dependency-derived pilot and a training/evaluation protocol. The pilot is
+deliberately small and reports both what works and what fails. The main lesson
+is that the hard part is not the tensor shape: it is the information bottleneck,
+the binding of roles to fillers, and the training signal that makes a unit both
+semantically meaningful and usable as an action.
+
+\appendix
+
+\section{Prompt templates}
+\label{app:prompts}
+The following templates are used in the pilot. The chat template wraps each
+user message with the Qwen system prompt.
+
+\paragraph{Encode.}
+\begin{verbatim}
+Encode the sentence below as a Structured Concept Record (SCR).
+Keep every word in order. Use <CL> for clauses, <CORE> for the
+clause head, <SUBJ>/<OBJ>/<IOBJ> for arguments, and
+<MOD_TIME>/<MOD_LOC>/<MOD_MANNER>/<MOD_OTHER> for modifiers.
+Sentence: <sentence>
+SCR:
+\end{verbatim}
+
+\paragraph{Decode.}
+\begin{verbatim}
+Decode the Structured Concept Record (SCR) below into the original
+sentence. Remove all tags and keep the original words and order.
+SCR: <scr>
+Sentence:
+\end{verbatim}
+
+\paragraph{Concept chain-of-thought.}
+\begin{verbatim}
+Solve the math problem. Write the reasoning chain as SCR-tagged
+sentences, then give the final answer on a line of the form
+#### <answer>.
+Question: <question>
+SCR chain:
+\end{verbatim}
+
+\paragraph{Interruption (protocol).}
+\begin{verbatim}
+<question>
+Reasoning so far: <SCR prefix>
+New input: <inserted instruction>
+Continue the SCR chain and give the final answer after ####.
+\end{verbatim}
+
+\begin{thebibliography}{99}
+\bibitem{hao2024coconut}
+Shibo Hao, Sainbayar Sukhbaatar, DiJia Su, Xian Li, Zhiting Hu, Jason Weston,
+and Yuandong Tian. Training Large Language Models to Reason in a Continuous
+Latent Space. arXiv:2412.06769, 2024.
+
+\bibitem{shen2025codi}
+Zhenyi Shen, Hanqi Yan, Linhai Zhang, et al. CODI: Compressing Chain-of-Thought
+into Continuous Space via Self-Distillation. EMNLP, 2025.
+
+\bibitem{pccot2025}
+Parallel Continuous Chain-of-Thought with Jacobi Iteration. arXiv:2506.18582,
+2025.
+
+\bibitem{oz2025latent}
+Enes \"Ozeren and Matthias Aßenmacher. Reinforcement Learning for Latent-Space
+Thinking in LLMs. arXiv:2512.11816, 2025.
+
+\bibitem{deng2026latentgrpo}
+Jingcheng Deng, Zihao Wei, Liang Pang, Junhong Wu, Shicheng Xu, Zenghao Duan,
+and Huawei Shen. Latent-GRPO: Group Relative Policy Optimization for Latent
+Reasoning. EMNLP, 2026.
+
+\bibitem{aswal2026observable}
+Darpan Aswal, Thomas Palmeira Ferraz, Yongxin Zhou, and Maxime Peyrard.
+Observable Patterns Are Not Explanations: A Causal-Geometric Analysis of Latent
+Reasoning Models. arXiv:2606.12689, 2026.
+
+\bibitem{zhang2026concepts}
+Christine Zhang, Dan Jurafsky, and Chen Shani. Learning Concepts, Not Tokens:
+Self-Supervised Semantic Alignment for Language Models. arXiv:2603.29123, 2026.
+
+\bibitem{barrault2024lcm}
+LCM team, Lo\"ic Barrault, Paul-Ambroise Duquenne, Maha Elbayad, et al. Large
+Concept Models: Language Modeling in a Sentence Representation Space.
+arXiv:2412.08821, 2024.
+
+\bibitem{bowman2016sentence}
+Samuel R. Bowman, Luke Vilnis, Oriol Vinyals, Andrew M. Dai, Rafal Jozefowicz,
+and Samy Bengio. Generating Sentences from a Continuous Space. CoNLL, 2016.
+
+\bibitem{gloeckle2024mtp}
+Fabian Gloeckle, Badr Youbi Idrissi, Baptiste Rozi\`ere, David Lopez-Paz, and
+Gabriel Synnaeve. Better \& Faster Large Language Models via Multi-token
+Prediction. arXiv:2404.19737, 2024.
+
+\bibitem{tensormtp2024}
+Faster Language Models with Better Multi-Token Prediction Using Tensor
+Decomposition. arXiv:2410.17765, 2024.
+
+\bibitem{teoh2026softmtp}
+Jayden Teoh. Multi-Token Prediction Done Right. arXiv:2610.38331, 2026.
+
+\bibitem{pagnoni2025blt}
+Artidoro Pagnoni et al. Byte Latent Transformer: Patches Scale Better Than
+Tokens. ACL, 2025.
+
+\bibitem{hwang2025hnet}
+Sukjun Hwang, Brandon Wang, and Albert Gu. Dynamic Chunking for End-to-End
+Hierarchical Sequence Modeling. arXiv:2507.07955, 2025.
+
+\bibitem{mentzer2023fsq}
+Fabian Mentzer, David Minnen, Eirikur Agustsson, and Michael Tschannen. Finite
+Scalar Quantization: VQ-VAE Made Simple. ICLR, 2024.
+
+\bibitem{rajput2023tiger}
+Shashank Rajput et al. Recommender Systems with Generative Retrieval. NeurIPS,
+2023.
+
+\bibitem{yu2025unitok}
+Xin Yu, Zehuan Yuan, Bingyue Peng, and Xiaojuan Qi. UniTok: A Unified Tokenizer
+for Visual Generation and Understanding. arXiv:2502.20321, 2025.
+
+\bibitem{sutton1999options}
+Richard S. Sutton, Doina Precup, and Satinder Singh. Between MDPs and
+Semi-MDPs: A Framework for Temporal Abstraction in Reinforcement Learning.
+Artificial Intelligence, 112(1--2), 1999.
+
+\bibitem{lightman2023prm}
+Hunter Lightman, Vineet Kosaraju, Yura Burda, et al. Let's Verify Step by Step.
+arXiv:2305.20050, 2023.
+
+\bibitem{zhang2026actionprm}
+Michael Zhang and Madison Ho. On Learning to Think with Action Process Reward
+Models. ICML, 2026.
+\end{thebibliography}
+
+\end{document}

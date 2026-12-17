@@ -1,0 +1,56 @@
+{
+  "autoencoder": {
+    "mode": "finetuned",
+    "n_encode": 200,
+    "n_decode": 200,
+    "encode_exact_tagged": 0.22,
+    "encode_exact_yield": 0.865,
+    "encode_valid_tags": 0.74,
+    "decode_exact": 0.915,
+    "decode_bleu": 0.994287489489959,
+    "decode_no_tags": 1.0
+  },
+  "gsm8k": {
+    "scr": {
+      "mode": "scr",
+      "n": 298,
+      "accuracy": 0.30201342281879195,
+      "parseable": 0.9899328859060402,
+      "valid_tags": 0.6140939597315436,
+      "avg_generated_tokens": 114.85234899328859
+    },
+    "plain": {
+      "mode": "plain",
+      "n": 298,
+      "accuracy": 0.3087248322147651,
+      "parseable": 1.0,
+      "valid_tags": null,
+      "avg_generated_tokens": 78.59060402684564
+    },
+    "scr_tokens_minus_plain": 36.26174496644295
+  },
+  "interruption_synthetic": {
+    "insert": {
+      "n": 100,
+      "accuracy": 0.99,
+      "valid_tags": 1.0,
+      "avg_tokens": 95.41
+    },
+    "none": {
+      "n": 100,
+      "accuracy": 1.0,
+      "valid_tags": 1.0,
+      "avg_tokens": 64.37
+    },
+    "overall": {
+      "mode": "all",
+      "n": 200,
+      "accuracy": 0.995,
+      "valid_tags": 1.0,
+      "avg_generated_tokens": 79.89
+    },
+    "train_examples": 2000,
+    "test_examples": 200,
+    "epochs": 2
+  }
+}

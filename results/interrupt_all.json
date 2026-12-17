@@ -1,0 +1,2011 @@
+{
+  "metrics": {
+    "mode": "all",
+    "n": 200,
+    "accuracy": 0.995,
+    "valid_tags": 1.0,
+    "avg_generated_tokens": 79.89
+  },
+  "predictions": [
+    {
+      "id": "insert-343008799",
+      "kind": "insert",
+      "gold": "52",
+      "pred_answer": "52",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>26</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>52</OBJ>.</CL>\n#### 52",
+      "generated_tokens": 95
+    },
+    {
+      "id": "none-749885515",
+      "kind": "none",
+      "gold": "45",
+      "pred_answer": "45",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>11</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>33</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>45</OBJ>.</CL>\n#### 45",
+      "generated_tokens": 122
+    },
+    {
+      "id": "insert-52747684",
+      "kind": "insert",
+      "gold": "243",
+      "pred_answer": "243",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>81</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>243</OBJ>.</CL>\n#### 243",
+      "generated_tokens": 66
+    },
+    {
+      "id": "none-401341576",
+      "kind": "none",
+      "gold": "149",
+      "pred_answer": "149",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>149</OBJ>.</CL>\n#### 149",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-62340317",
+      "kind": "insert",
+      "gold": "411",
+      "pred_answer": "411",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>45</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>135</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>137</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>411</OBJ>.</CL>\n#### 411",
+      "generated_tokens": 130
+    },
+    {
+      "id": "none-32376288",
+      "kind": "none",
+      "gold": "36",
+      "pred_answer": "36",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>18</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL>\n#### 36",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-441035841",
+      "kind": "insert",
+      "gold": "68",
+      "pred_answer": "68",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>18</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>54</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>62</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>64</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>68</OBJ>.</CL>\n#### 68",
+      "generated_tokens": 151
+    },
+    {
+      "id": "none-511286212",
+      "kind": "none",
+      "gold": "19",
+      "pred_answer": "19",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>19</OBJ>.</CL>\n#### 19",
+      "generated_tokens": 33
+    },
+    {
+      "id": "insert-190394608",
+      "kind": "insert",
+      "gold": "108",
+      "pred_answer": "108",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>27</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>54</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>108</OBJ>.</CL>\n#### 108",
+      "generated_tokens": 128
+    },
+    {
+      "id": "none-193975197",
+      "kind": "none",
+      "gold": "36",
+      "pred_answer": "36",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>12</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL>\n#### 36",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-405610823",
+      "kind": "insert",
+      "gold": "48",
+      "pred_answer": "48",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>17</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>48</OBJ>.</CL>\n#### 48",
+      "generated_tokens": 93
+    },
+    {
+      "id": "none-285910179",
+      "kind": "none",
+      "gold": "70",
+      "pred_answer": "70",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>15</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>22</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>66</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>70</OBJ>.</CL>\n#### 70",
+      "generated_tokens": 124
+    },
+    {
+      "id": "insert-909562338",
+      "kind": "insert",
+      "gold": "64",
+      "pred_answer": "64",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>28</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>56</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>64</OBJ>.</CL>\n#### 64",
+      "generated_tokens": 95
+    },
+    {
+      "id": "none-381369357",
+      "kind": "none",
+      "gold": "126",
+      "pred_answer": "126",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>21</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>126</OBJ>.</CL>\n#### 126",
+      "generated_tokens": 97
+    },
+    {
+      "id": "insert-373560665",
+      "kind": "insert",
+      "gold": "180",
+      "pred_answer": "180",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>90</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>180</OBJ>.</CL>\n#### 180",
+      "generated_tokens": 99
+    },
+    {
+      "id": "none-54340047",
+      "kind": "none",
+      "gold": "82",
+      "pred_answer": "82",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>72</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>79</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>82</OBJ>.</CL>\n#### 82",
+      "generated_tokens": 122
+    },
+    {
+      "id": "insert-105843809",
+      "kind": "insert",
+      "gold": "52",
+      "pred_answer": "52",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>9</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>13</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>26</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>52</OBJ>.</CL>\n#### 52",
+      "generated_tokens": 123
+    },
+    {
+      "id": "none-729182120",
+      "kind": "none",
+      "gold": "135",
+      "pred_answer": "135",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>126</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>135</OBJ>.</CL>\n#### 135",
+      "generated_tokens": 67
+    },
+    {
+      "id": "insert-885415204",
+      "kind": "insert",
+      "gold": "51",
+      "pred_answer": "51",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>13</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>15</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>45</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>51</OBJ>.</CL>\n#### 51",
+      "generated_tokens": 122
+    },
+    {
+      "id": "none-252099715",
+      "kind": "none",
+      "gold": "106",
+      "pred_answer": "106",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>99</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>106</OBJ>.</CL>\n#### 106",
+      "generated_tokens": 66
+    },
+    {
+      "id": "insert-262004971",
+      "kind": "insert",
+      "gold": "70",
+      "pred_answer": "70",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>35</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>70</OBJ>.</CL>\n#### 70",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-221293265",
+      "kind": "none",
+      "gold": "30",
+      "pred_answer": "30",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL>\n#### 30",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-123848233",
+      "kind": "insert",
+      "gold": "108",
+      "pred_answer": "108",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>18</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>54</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>108</OBJ>.</CL>\n#### 108",
+      "generated_tokens": 97
+    },
+    {
+      "id": "none-628431770",
+      "kind": "none",
+      "gold": "37",
+      "pred_answer": "37",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>37</OBJ>.</CL>\n#### 37",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-834849204",
+      "kind": "insert",
+      "gold": "702",
+      "pred_answer": "702",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>234</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>702</OBJ>.</CL>\n#### 702",
+      "generated_tokens": 69
+    },
+    {
+      "id": "none-380702658",
+      "kind": "none",
+      "gold": "43",
+      "pred_answer": "43",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>39</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>43</OBJ>.</CL>\n#### 43",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-136154416",
+      "kind": "insert",
+      "gold": "121",
+      "pred_answer": "121",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>120</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>121</OBJ>.</CL>\n#### 121",
+      "generated_tokens": 67
+    },
+    {
+      "id": "none-169448028",
+      "kind": "none",
+      "gold": "63",
+      "pred_answer": "63",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>55</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>63</OBJ>.</CL>\n#### 63",
+      "generated_tokens": 62
+    },
+    {
+      "id": "insert-718052487",
+      "kind": "insert",
+      "gold": "35",
+      "pred_answer": "35",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>32</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>35</OBJ>.</CL>\n#### 35",
+      "generated_tokens": 62
+    },
+    {
+      "id": "none-75053137",
+      "kind": "none",
+      "gold": "104",
+      "pred_answer": "104",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>102</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>104</OBJ>.</CL>\n#### 104",
+      "generated_tokens": 65
+    },
+    {
+      "id": "insert-659371471",
+      "kind": "insert",
+      "gold": "67",
+      "pred_answer": "67",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>67</OBJ>.</CL>\n#### 67",
+      "generated_tokens": 62
+    },
+    {
+      "id": "none-706884525",
+      "kind": "none",
+      "gold": "62",
+      "pred_answer": "62",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>62</OBJ>.</CL>\n#### 62",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-689657506",
+      "kind": "insert",
+      "gold": "94",
+      "pred_answer": "94",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>47</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>94</OBJ>.</CL>\n#### 94",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-177762689",
+      "kind": "none",
+      "gold": "14",
+      "pred_answer": "14",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>6</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>14</OBJ>.</CL>\n#### 14",
+      "generated_tokens": 63
+    },
+    {
+      "id": "insert-394454031",
+      "kind": "insert",
+      "gold": "135",
+      "pred_answer": "135",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>45</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>135</OBJ>.</CL>\n#### 135",
+      "generated_tokens": 68
+    },
+    {
+      "id": "none-810000395",
+      "kind": "none",
+      "gold": "26",
+      "pred_answer": "26",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>26</OBJ>.</CL>\n#### 26",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-126642389",
+      "kind": "insert",
+      "gold": "65",
+      "pred_answer": "65",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>28</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>56</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>65</OBJ>.</CL>\n#### 65",
+      "generated_tokens": 122
+    },
+    {
+      "id": "none-123440353",
+      "kind": "none",
+      "gold": "41",
+      "pred_answer": "41",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>41</OBJ>.</CL>\n#### 41",
+      "generated_tokens": 33
+    },
+    {
+      "id": "insert-725835500",
+      "kind": "insert",
+      "gold": "66",
+      "pred_answer": "66",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>22</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>66</OBJ>.</CL>\n#### 66",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-723612088",
+      "kind": "none",
+      "gold": "44",
+      "pred_answer": "44",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>16</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>22</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>44</OBJ>.</CL>\n#### 44",
+      "generated_tokens": 93
+    },
+    {
+      "id": "insert-805451266",
+      "kind": "insert",
+      "gold": "26",
+      "pred_answer": "26",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>11</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>13</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>26</OBJ>.</CL>\n#### 26",
+      "generated_tokens": 93
+    },
+    {
+      "id": "none-92001682",
+      "kind": "none",
+      "gold": "63",
+      "pred_answer": "63",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>19</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>57</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>63</OBJ>.</CL>\n#### 63",
+      "generated_tokens": 93
+    },
+    {
+      "id": "insert-68830775",
+      "kind": "insert",
+      "gold": "50",
+      "pred_answer": "50",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>45</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>50</OBJ>.</CL>\n#### 50",
+      "generated_tokens": 62
+    },
+    {
+      "id": "none-535053671",
+      "kind": "none",
+      "gold": "222",
+      "pred_answer": "222",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>72</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>216</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>222</OBJ>.</CL>\n#### 222",
+      "generated_tokens": 129
+    },
+    {
+      "id": "insert-363245034",
+      "kind": "insert",
+      "gold": "96",
+      "pred_answer": "96",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>25</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>32</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>96</OBJ>.</CL>\n#### 96",
+      "generated_tokens": 93
+    },
+    {
+      "id": "none-169283188",
+      "kind": "none",
+      "gold": "92",
+      "pred_answer": "92",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>90</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>92</OBJ>.</CL>\n#### 92",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-858150917",
+      "kind": "insert",
+      "gold": "96",
+      "pred_answer": "96",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>32</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>96</OBJ>.</CL>\n#### 96",
+      "generated_tokens": 66
+    },
+    {
+      "id": "none-640507637",
+      "kind": "none",
+      "gold": "171",
+      "pred_answer": "171",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>57</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>171</OBJ>.</CL>\n#### 171",
+      "generated_tokens": 66
+    },
+    {
+      "id": "insert-806755806",
+      "kind": "insert",
+      "gold": "202",
+      "pred_answer": "202",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>93</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>101</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>202</OBJ>.</CL>\n#### 202",
+      "generated_tokens": 96
+    },
+    {
+      "id": "none-194840547",
+      "kind": "none",
+      "gold": "40",
+      "pred_answer": "40",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>40</OBJ>.</CL>\n#### 40",
+      "generated_tokens": 33
+    },
+    {
+      "id": "insert-637569528",
+      "kind": "insert",
+      "gold": "56",
+      "pred_answer": "56",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>14</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>28</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>56</OBJ>.</CL>\n#### 56",
+      "generated_tokens": 95
+    },
+    {
+      "id": "none-99562434",
+      "kind": "none",
+      "gold": "180",
+      "pred_answer": "180",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>180</OBJ>.</CL>\n#### 180",
+      "generated_tokens": 97
+    },
+    {
+      "id": "insert-862793175",
+      "kind": "insert",
+      "gold": "106",
+      "pred_answer": "106",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>48</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>53</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>106</OBJ>.</CL>\n#### 106",
+      "generated_tokens": 97
+    },
+    {
+      "id": "none-722353273",
+      "kind": "none",
+      "gold": "162",
+      "pred_answer": "162",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>162</OBJ>.</CL>\n#### 162",
+      "generated_tokens": 37
+    },
+    {
+      "id": "insert-569327415",
+      "kind": "insert",
+      "gold": "81",
+      "pred_answer": "81",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>39</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>78</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>81</OBJ>.</CL>\n#### 81",
+      "generated_tokens": 95
+    },
+    {
+      "id": "none-274525439",
+      "kind": "none",
+      "gold": "27",
+      "pred_answer": "27",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>16</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>25</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>27</OBJ>.</CL>\n#### 27",
+      "generated_tokens": 93
+    },
+    {
+      "id": "insert-603797959",
+      "kind": "insert",
+      "gold": "30",
+      "pred_answer": "30",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>27</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL>\n#### 30",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-788218880",
+      "kind": "none",
+      "gold": "57",
+      "pred_answer": "57",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>57</OBJ>.</CL>\n#### 57",
+      "generated_tokens": 33
+    },
+    {
+      "id": "insert-961168479",
+      "kind": "insert",
+      "gold": "150",
+      "pred_answer": "150",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>18</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>21</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>25</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>50</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>150</OBJ>.</CL>\n#### 150",
+      "generated_tokens": 157
+    },
+    {
+      "id": "none-678503219",
+      "kind": "none",
+      "gold": "90",
+      "pred_answer": "90",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>90</OBJ>.</CL>\n#### 90",
+      "generated_tokens": 66
+    },
+    {
+      "id": "insert-658252831",
+      "kind": "insert",
+      "gold": "110",
+      "pred_answer": "110",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>48</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>55</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>110</OBJ>.</CL>\n#### 110",
+      "generated_tokens": 97
+    },
+    {
+      "id": "none-460148455",
+      "kind": "none",
+      "gold": "90",
+      "pred_answer": "90",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>90</OBJ>.</CL>\n#### 90",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-405357044",
+      "kind": "insert",
+      "gold": "38",
+      "pred_answer": "38",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>21</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>29</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>35</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>38</OBJ>.</CL>\n#### 38",
+      "generated_tokens": 120
+    },
+    {
+      "id": "none-303460535",
+      "kind": "none",
+      "gold": "486",
+      "pred_answer": "486",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>486</OBJ>.</CL>\n#### 486",
+      "generated_tokens": 37
+    },
+    {
+      "id": "insert-479467538",
+      "kind": "insert",
+      "gold": "64",
+      "pred_answer": "64",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>32</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>64</OBJ>.</CL>\n#### 64",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-604419845",
+      "kind": "none",
+      "gold": "153",
+      "pred_answer": "153",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>75</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>150</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>153</OBJ>.</CL>\n#### 153",
+      "generated_tokens": 96
+    },
+    {
+      "id": "insert-921576466",
+      "kind": "insert",
+      "gold": "75",
+      "pred_answer": "75",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>71</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>75</OBJ>.</CL>\n#### 75",
+      "generated_tokens": 62
+    },
+    {
+      "id": "none-255301624",
+      "kind": "none",
+      "gold": "21",
+      "pred_answer": "21",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>12</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>21</OBJ>.</CL>\n#### 21",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-728832973",
+      "kind": "insert",
+      "gold": "34",
+      "pred_answer": "34",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>11</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>17</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>34</OBJ>.</CL>\n#### 34",
+      "generated_tokens": 93
+    },
+    {
+      "id": "none-20117545",
+      "kind": "none",
+      "gold": "38",
+      "pred_answer": "38",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>38</OBJ>.</CL>\n#### 38",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-970917169",
+      "kind": "insert",
+      "gold": "657",
+      "pred_answer": "657",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>218</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>219</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>657</OBJ>.</CL>\n#### 657",
+      "generated_tokens": 99
+    },
+    {
+      "id": "none-687950001",
+      "kind": "none",
+      "gold": "33",
+      "pred_answer": "33",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>25</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>33</OBJ>.</CL>\n#### 33",
+      "generated_tokens": 62
+    },
+    {
+      "id": "insert-53638902",
+      "kind": "insert",
+      "gold": "126",
+      "pred_answer": "126",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>120</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>126</OBJ>.</CL>\n#### 126",
+      "generated_tokens": 96
+    },
+    {
+      "id": "none-851257620",
+      "kind": "none",
+      "gold": "8",
+      "pred_answer": "8",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>8</OBJ>.</CL>\n#### 8",
+      "generated_tokens": 33
+    },
+    {
+      "id": "insert-726567729",
+      "kind": "insert",
+      "gold": "63",
+      "pred_answer": "63",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>7</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>21</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>63</OBJ>.</CL>\n#### 63",
+      "generated_tokens": 94
+    },
+    {
+      "id": "none-562755447",
+      "kind": "none",
+      "gold": "24",
+      "pred_answer": "24",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>22</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL>\n#### 24",
+      "generated_tokens": 62
+    },
+    {
+      "id": "insert-24195642",
+      "kind": "insert",
+      "gold": "117",
+      "pred_answer": "117",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>108</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>117</OBJ>.</CL>\n#### 117",
+      "generated_tokens": 96
+    },
+    {
+      "id": "none-544068224",
+      "kind": "none",
+      "gold": "19",
+      "pred_answer": "19",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>16</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>19</OBJ>.</CL>\n#### 19",
+      "generated_tokens": 62
+    },
+    {
+      "id": "insert-749969377",
+      "kind": "insert",
+      "gold": "368",
+      "pred_answer": "368",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>180</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>360</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>368</OBJ>.</CL>\n#### 368",
+      "generated_tokens": 130
+    },
+    {
+      "id": "none-752919170",
+      "kind": "none",
+      "gold": "20",
+      "pred_answer": "20",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>10</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>20</OBJ>.</CL>\n#### 20",
+      "generated_tokens": 66
+    },
+    {
+      "id": "insert-680013977",
+      "kind": "insert",
+      "gold": "82",
+      "pred_answer": "82",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>41</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>82</OBJ>.</CL>\n#### 82",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-427334666",
+      "kind": "none",
+      "gold": "61",
+      "pred_answer": "61",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>61</OBJ>.</CL>\n#### 61",
+      "generated_tokens": 33
+    },
+    {
+      "id": "insert-840785458",
+      "kind": "insert",
+      "gold": "96",
+      "pred_answer": "96",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>14</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>28</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>29</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>87</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>96</OBJ>.</CL>\n#### 96",
+      "generated_tokens": 153
+    },
+    {
+      "id": "none-674270769",
+      "kind": "none",
+      "gold": "105",
+      "pred_answer": "105",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>35</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>105</OBJ>.</CL>\n#### 105",
+      "generated_tokens": 66
+    },
+    {
+      "id": "insert-696281671",
+      "kind": "insert",
+      "gold": "36",
+      "pred_answer": "36",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>27</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL>\n#### 36",
+      "generated_tokens": 62
+    },
+    {
+      "id": "none-864887474",
+      "kind": "none",
+      "gold": "16",
+      "pred_answer": "16",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>10</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>16</OBJ>.</CL>\n#### 16",
+      "generated_tokens": 62
+    },
+    {
+      "id": "insert-474718563",
+      "kind": "insert",
+      "gold": "459",
+      "pred_answer": "459",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>51</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>153</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>459</OBJ>.</CL>\n#### 459",
+      "generated_tokens": 129
+    },
+    {
+      "id": "none-722204371",
+      "kind": "none",
+      "gold": "150",
+      "pred_answer": "150",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>150</OBJ>.</CL>\n#### 150",
+      "generated_tokens": 37
+    },
+    {
+      "id": "insert-869862110",
+      "kind": "insert",
+      "gold": "29",
+      "pred_answer": "29",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>18</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>26</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>29</OBJ>.</CL>\n#### 29",
+      "generated_tokens": 91
+    },
+    {
+      "id": "none-110281817",
+      "kind": "none",
+      "gold": "25",
+      "pred_answer": "25",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>23</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>25</OBJ>.</CL>\n#### 25",
+      "generated_tokens": 62
+    },
+    {
+      "id": "insert-880446513",
+      "kind": "insert",
+      "gold": "37",
+      "pred_answer": "37",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>6</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>13</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>26</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>29</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>37</OBJ>.</CL>\n#### 37",
+      "generated_tokens": 152
+    },
+    {
+      "id": "none-143929315",
+      "kind": "none",
+      "gold": "59",
+      "pred_answer": "59",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>51</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>59</OBJ>.</CL>\n#### 59",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-646493419",
+      "kind": "insert",
+      "gold": "33",
+      "pred_answer": "33",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>26</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>33</OBJ>.</CL>\n#### 33",
+      "generated_tokens": 62
+    },
+    {
+      "id": "none-392709958",
+      "kind": "none",
+      "gold": "130",
+      "pred_answer": "130",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>130</OBJ>.</CL>\n#### 130",
+      "generated_tokens": 37
+    },
+    {
+      "id": "insert-282744963",
+      "kind": "insert",
+      "gold": "618",
+      "pred_answer": "618",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>309</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>618</OBJ>.</CL>\n#### 618",
+      "generated_tokens": 69
+    },
+    {
+      "id": "none-679250928",
+      "kind": "none",
+      "gold": "225",
+      "pred_answer": "225",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>216</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>225</OBJ>.</CL>\n#### 225",
+      "generated_tokens": 67
+    },
+    {
+      "id": "insert-598970387",
+      "kind": "insert",
+      "gold": "78",
+      "pred_answer": "78",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>74</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>78</OBJ>.</CL>\n#### 78",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-465941261",
+      "kind": "none",
+      "gold": "78",
+      "pred_answer": "78",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>12</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>72</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>78</OBJ>.</CL>\n#### 78",
+      "generated_tokens": 126
+    },
+    {
+      "id": "insert-622206663",
+      "kind": "insert",
+      "gold": "132",
+      "pred_answer": "132",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>44</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>132</OBJ>.</CL>\n#### 132",
+      "generated_tokens": 97
+    },
+    {
+      "id": "none-583496",
+      "kind": "none",
+      "gold": "486",
+      "pred_answer": "486",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>486</OBJ>.</CL>\n#### 486",
+      "generated_tokens": 37
+    },
+    {
+      "id": "insert-294371320",
+      "kind": "insert",
+      "gold": "116",
+      "pred_answer": "116",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>29</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>58</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>116</OBJ>.</CL>\n#### 116",
+      "generated_tokens": 97
+    },
+    {
+      "id": "none-308883497",
+      "kind": "none",
+      "gold": "37",
+      "pred_answer": "37",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>33</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>37</OBJ>.</CL>\n#### 37",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-833527649",
+      "kind": "insert",
+      "gold": "24",
+      "pred_answer": "24",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>23</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL>\n#### 24",
+      "generated_tokens": 62
+    },
+    {
+      "id": "none-350466049",
+      "kind": "none",
+      "gold": "25",
+      "pred_answer": "25",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>25</OBJ>.</CL>\n#### 25",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-64444923",
+      "kind": "insert",
+      "gold": "36",
+      "pred_answer": "36",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>9</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>18</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL>\n#### 36",
+      "generated_tokens": 94
+    },
+    {
+      "id": "none-810924021",
+      "kind": "none",
+      "gold": "96",
+      "pred_answer": "96",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>25</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>32</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>96</OBJ>.</CL>\n#### 96",
+      "generated_tokens": 93
+    },
+    {
+      "id": "insert-752359927",
+      "kind": "insert",
+      "gold": "21",
+      "pred_answer": "21",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>15</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>21</OBJ>.</CL>\n#### 21",
+      "generated_tokens": 62
+    },
+    {
+      "id": "none-514566740",
+      "kind": "none",
+      "gold": "116",
+      "pred_answer": "116",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>116</OBJ>.</CL>\n#### 116",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-415035392",
+      "kind": "insert",
+      "gold": "448",
+      "pred_answer": "448",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>224</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>448</OBJ>.</CL>\n#### 448",
+      "generated_tokens": 67
+    },
+    {
+      "id": "none-108637018",
+      "kind": "none",
+      "gold": "48",
+      "pred_answer": "48",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>14</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>48</OBJ>.</CL>\n#### 48",
+      "generated_tokens": 93
+    },
+    {
+      "id": "insert-728991000",
+      "kind": "insert",
+      "gold": "22",
+      "pred_answer": "22",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>20</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>22</OBJ>.</CL>\n#### 22",
+      "generated_tokens": 62
+    },
+    {
+      "id": "none-664626834",
+      "kind": "none",
+      "gold": "540",
+      "pred_answer": "540",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>540</OBJ>.</CL>\n#### 540",
+      "generated_tokens": 37
+    },
+    {
+      "id": "insert-465028207",
+      "kind": "insert",
+      "gold": "174",
+      "pred_answer": "174",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>87</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>174</OBJ>.</CL>\n#### 174",
+      "generated_tokens": 66
+    },
+    {
+      "id": "none-652149569",
+      "kind": "none",
+      "gold": "144",
+      "pred_answer": "144",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>48</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>144</OBJ>.</CL>\n#### 144",
+      "generated_tokens": 68
+    },
+    {
+      "id": "insert-174221744",
+      "kind": "insert",
+      "gold": "1944",
+      "pred_answer": "1944",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>162</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>324</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>648</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>1944</OBJ>.</CL>\n#### 1944",
+      "generated_tokens": 135
+    },
+    {
+      "id": "none-829700308",
+      "kind": "none",
+      "gold": "51",
+      "pred_answer": "51",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>51</OBJ>.</CL>\n#### 51",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-731806874",
+      "kind": "insert",
+      "gold": "72",
+      "pred_answer": "72",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>72</OBJ>.</CL>\n#### 72",
+      "generated_tokens": 66
+    },
+    {
+      "id": "none-66769729",
+      "kind": "none",
+      "gold": "31",
+      "pred_answer": "31",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>31</OBJ>.</CL>\n#### 31",
+      "generated_tokens": 33
+    },
+    {
+      "id": "insert-351680531",
+      "kind": "insert",
+      "gold": "51",
+      "pred_answer": "51",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>27</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>34</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>40</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>49</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>51</OBJ>.</CL>\n#### 51",
+      "generated_tokens": 151
+    },
+    {
+      "id": "none-240555720",
+      "kind": "none",
+      "gold": "53",
+      "pred_answer": "53",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>48</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>53</OBJ>.</CL>\n#### 53",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-343219982",
+      "kind": "insert",
+      "gold": "162",
+      "pred_answer": "162",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>81</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>162</OBJ>.</CL>\n#### 162",
+      "generated_tokens": 66
+    },
+    {
+      "id": "none-667182005",
+      "kind": "none",
+      "gold": "60",
+      "pred_answer": "60",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>12</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>20</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL>\n#### 60",
+      "generated_tokens": 93
+    },
+    {
+      "id": "insert-935040886",
+      "kind": "insert",
+      "gold": "49",
+      "pred_answer": "49",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>48</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>49</OBJ>.</CL>\n#### 49",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-906936214",
+      "kind": "none",
+      "gold": "30",
+      "pred_answer": "30",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL>\n#### 30",
+      "generated_tokens": 33
+    },
+    {
+      "id": "insert-164628249",
+      "kind": "insert",
+      "gold": "77",
+      "pred_answer": "77",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>33</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>66</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>74</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>77</OBJ>.</CL>\n#### 77",
+      "generated_tokens": 153
+    },
+    {
+      "id": "none-930524444",
+      "kind": "none",
+      "gold": "44",
+      "pred_answer": "44",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>11</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>22</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>44</OBJ>.</CL>\n#### 44",
+      "generated_tokens": 95
+    },
+    {
+      "id": "insert-101624068",
+      "kind": "insert",
+      "gold": "197",
+      "pred_answer": "197",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>7</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>21</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>63</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>189</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>197</OBJ>.</CL>\n#### 197",
+      "generated_tokens": 157
+    },
+    {
+      "id": "none-697813160",
+      "kind": "none",
+      "gold": "25",
+      "pred_answer": "25",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>20</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>25</OBJ>.</CL>\n#### 25",
+      "generated_tokens": 62
+    },
+    {
+      "id": "insert-189671431",
+      "kind": "insert",
+      "gold": "59",
+      "pred_answer": "59",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>58</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>59</OBJ>.</CL>\n#### 59",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-880681985",
+      "kind": "none",
+      "gold": "81",
+      "pred_answer": "81",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>80</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>81</OBJ>.</CL>\n#### 81",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-476644274",
+      "kind": "insert",
+      "gold": "202",
+      "pred_answer": "202",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>90</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>97</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>101</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>202</OBJ>.</CL>\n#### 202",
+      "generated_tokens": 127
+    },
+    {
+      "id": "none-893913706",
+      "kind": "none",
+      "gold": "132",
+      "pred_answer": "132",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>44</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>132</OBJ>.</CL>\n#### 132",
+      "generated_tokens": 68
+    },
+    {
+      "id": "insert-976152162",
+      "kind": "insert",
+      "gold": "84",
+      "pred_answer": "84",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>14</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>84</OBJ>.</CL>\n#### 84",
+      "generated_tokens": 95
+    },
+    {
+      "id": "none-841592493",
+      "kind": "none",
+      "gold": "126",
+      "pred_answer": "126",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>126</OBJ>.</CL>\n#### 126",
+      "generated_tokens": 68
+    },
+    {
+      "id": "insert-436222326",
+      "kind": "insert",
+      "gold": "77",
+      "pred_answer": "77",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>72</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>77</OBJ>.</CL>\n#### 77",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-356609455",
+      "kind": "none",
+      "gold": "180",
+      "pred_answer": "180",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>180</OBJ>.</CL>\n#### 180",
+      "generated_tokens": 97
+    },
+    {
+      "id": "insert-797789446",
+      "kind": "insert",
+      "gold": "100",
+      "pred_answer": "100",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>33</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>99</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>100</OBJ>.</CL>\n#### 100",
+      "generated_tokens": 95
+    },
+    {
+      "id": "none-248443407",
+      "kind": "none",
+      "gold": "60",
+      "pred_answer": "60",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>56</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL>\n#### 60",
+      "generated_tokens": 62
+    },
+    {
+      "id": "insert-528211103",
+      "kind": "insert",
+      "gold": "113",
+      "pred_answer": "113",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>18</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>108</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>113</OBJ>.</CL>\n#### 113",
+      "generated_tokens": 127
+    },
+    {
+      "id": "none-724294691",
+      "kind": "none",
+      "gold": "42",
+      "pred_answer": "42",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>14</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL>\n#### 42",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-952080623",
+      "kind": "insert",
+      "gold": "32",
+      "pred_answer": "32",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>22</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>27</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>32</OBJ>.</CL>\n#### 32",
+      "generated_tokens": 120
+    },
+    {
+      "id": "none-464804698",
+      "kind": "none",
+      "gold": "124",
+      "pred_answer": "124",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>124</OBJ>.</CL>\n#### 124",
+      "generated_tokens": 37
+    },
+    {
+      "id": "insert-405585367",
+      "kind": "insert",
+      "gold": "63",
+      "pred_answer": "63",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>63</OBJ>.</CL>\n#### 63",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-115356442",
+      "kind": "none",
+      "gold": "144",
+      "pred_answer": "144",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>8</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>48</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>144</OBJ>.</CL>\n#### 144",
+      "generated_tokens": 127
+    },
+    {
+      "id": "insert-935618729",
+      "kind": "insert",
+      "gold": "621",
+      "pred_answer": "621",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>69</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>207</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>621</OBJ>.</CL>\n#### 621",
+      "generated_tokens": 129
+    },
+    {
+      "id": "none-127468348",
+      "kind": "none",
+      "gold": "30",
+      "pred_answer": "30",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL>\n#### 30",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-314157910",
+      "kind": "insert",
+      "gold": "64",
+      "pred_answer": "64",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>32</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>64</OBJ>.</CL>\n#### 64",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-520074837",
+      "kind": "none",
+      "gold": "52",
+      "pred_answer": "52",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>43</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>46</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>52</OBJ>.</CL>\n#### 52",
+      "generated_tokens": 91
+    },
+    {
+      "id": "insert-283816542",
+      "kind": "insert",
+      "gold": "83",
+      "pred_answer": "83",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>26</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>78</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>83</OBJ>.</CL>\n#### 83",
+      "generated_tokens": 95
+    },
+    {
+      "id": "none-568002875",
+      "kind": "none",
+      "gold": "17",
+      "pred_answer": "17",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>9</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>17</OBJ>.</CL>\n#### 17",
+      "generated_tokens": 61
+    },
+    {
+      "id": "insert-969002445",
+      "kind": "insert",
+      "gold": "42",
+      "pred_answer": "42",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>33</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>40</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>41</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL>\n#### 42",
+      "generated_tokens": 122
+    },
+    {
+      "id": "none-628382283",
+      "kind": "none",
+      "gold": "32",
+      "pred_answer": "32",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>32</OBJ>.</CL>\n#### 32",
+      "generated_tokens": 33
+    },
+    {
+      "id": "insert-138903990",
+      "kind": "insert",
+      "gold": "309",
+      "pred_answer": "309",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>103</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>309</OBJ>.</CL>\n#### 309",
+      "generated_tokens": 67
+    },
+    {
+      "id": "none-987088180",
+      "kind": "none",
+      "gold": "50",
+      "pred_answer": "50",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>50</OBJ>.</CL>\n#### 50",
+      "generated_tokens": 62
+    },
+    {
+      "id": "insert-805445953",
+      "kind": "insert",
+      "gold": "60",
+      "pred_answer": "60",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>12</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL>\n#### 60",
+      "generated_tokens": 126
+    },
+    {
+      "id": "none-862107695",
+      "kind": "none",
+      "gold": "38",
+      "pred_answer": "38",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>38</OBJ>.</CL>\n#### 38",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-308593249",
+      "kind": "insert",
+      "gold": "83",
+      "pred_answer": "83",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>82</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>83</OBJ>.</CL>\n#### 83",
+      "generated_tokens": 62
+    },
+    {
+      "id": "none-399633999",
+      "kind": "none",
+      "gold": "95",
+      "pred_answer": "95",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>95</OBJ>.</CL>\n#### 95",
+      "generated_tokens": 33
+    },
+    {
+      "id": "insert-925677144",
+      "kind": "insert",
+      "gold": "416",
+      "pred_answer": "416",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>45</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>52</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>104</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>208</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>416</OBJ>.</CL>\n#### 416",
+      "generated_tokens": 161
+    },
+    {
+      "id": "none-232012417",
+      "kind": "none",
+      "gold": "126",
+      "pred_answer": "126",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>20</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>63</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>126</OBJ>.</CL>\n#### 126",
+      "generated_tokens": 128
+    },
+    {
+      "id": "insert-325910603",
+      "kind": "insert",
+      "gold": "42",
+      "pred_answer": "42",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>14</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL>\n#### 42",
+      "generated_tokens": 66
+    },
+    {
+      "id": "none-829622777",
+      "kind": "none",
+      "gold": "28",
+      "pred_answer": "28",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>18</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>23</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>3</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>26</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>28</OBJ>.</CL>\n#### 28",
+      "generated_tokens": 122
+    },
+    {
+      "id": "insert-585236527",
+      "kind": "insert",
+      "gold": "150",
+      "pred_answer": "150",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>50</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>150</OBJ>.</CL>\n#### 150",
+      "generated_tokens": 97
+    },
+    {
+      "id": "none-369795007",
+      "kind": "none",
+      "gold": "16",
+      "pred_answer": "16",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>16</OBJ>.</CL>\n#### 16",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-234125351",
+      "kind": "insert",
+      "gold": "282",
+      "pred_answer": "282",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>47</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>141</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>282</OBJ>.</CL>\n#### 282",
+      "generated_tokens": 98
+    },
+    {
+      "id": "none-485541906",
+      "kind": "none",
+      "gold": "38",
+      "pred_answer": "38",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>19</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>38</OBJ>.</CL>\n#### 38",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-566195050",
+      "kind": "insert",
+      "gold": "180",
+      "pred_answer": "180",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>90</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>180</OBJ>.</CL>\n#### 180",
+      "generated_tokens": 128
+    },
+    {
+      "id": "none-179240416",
+      "kind": "none",
+      "gold": "1296",
+      "pred_answer": "1296",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>1296</OBJ>.</CL>\n#### 1296",
+      "generated_tokens": 39
+    },
+    {
+      "id": "insert-359542837",
+      "kind": "insert",
+      "gold": "152",
+      "pred_answer": "152",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>32</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>38</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>76</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>152</OBJ>.</CL>\n#### 152",
+      "generated_tokens": 126
+    },
+    {
+      "id": "none-102265802",
+      "kind": "none",
+      "gold": "306",
+      "pred_answer": "306",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>306</OBJ>.</CL>\n#### 306",
+      "generated_tokens": 37
+    },
+    {
+      "id": "insert-181563461",
+      "kind": "insert",
+      "gold": "216",
+      "pred_answer": "216",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>108</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>216</OBJ>.</CL>\n#### 216",
+      "generated_tokens": 69
+    },
+    {
+      "id": "none-593997973",
+      "kind": "none",
+      "gold": "90",
+      "pred_answer": "90",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>90</OBJ>.</CL>\n#### 90",
+      "generated_tokens": 66
+    },
+    {
+      "id": "insert-730793046",
+      "kind": "insert",
+      "gold": "93",
+      "pred_answer": "93",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>31</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>93</OBJ>.</CL>\n#### 93",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-919335963",
+      "kind": "none",
+      "gold": "57",
+      "pred_answer": "57",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>19</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>57</OBJ>.</CL>\n#### 57",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-537816640",
+      "kind": "insert",
+      "gold": "77",
+      "pred_answer": "77",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>72</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>77</OBJ>.</CL>\n#### 77",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-392642019",
+      "kind": "none",
+      "gold": "199",
+      "pred_answer": "199",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>66</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>198</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>199</OBJ>.</CL>\n#### 199",
+      "generated_tokens": 98
+    },
+    {
+      "id": "insert-996933397",
+      "kind": "insert",
+      "gold": "81",
+      "pred_answer": "81",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>75</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>81</OBJ>.</CL>\n#### 81",
+      "generated_tokens": 64
+    },
+    {
+      "id": "none-431703312",
+      "kind": "none",
+      "gold": "79",
+      "pred_answer": "79",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>75</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>79</OBJ>.</CL>\n#### 79",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-197804439",
+      "kind": "insert",
+      "gold": "213",
+      "pred_answer": "213",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>62</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>71</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>213</OBJ>.</CL>\n#### 213",
+      "generated_tokens": 126
+    },
+    {
+      "id": "none-681957421",
+      "kind": "none",
+      "gold": "36",
+      "pred_answer": "36",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>18</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL>\n#### 36",
+      "generated_tokens": 66
+    },
+    {
+      "id": "insert-466585470",
+      "kind": "insert",
+      "gold": "60",
+      "pred_answer": "60",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL>\n#### 60",
+      "generated_tokens": 95
+    },
+    {
+      "id": "none-878341530",
+      "kind": "none",
+      "gold": "80",
+      "pred_answer": "80",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>80</OBJ>.</CL>\n#### 80",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-127595433",
+      "kind": "insert",
+      "gold": "114",
+      "pred_answer": "114",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>38</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>114</OBJ>.</CL>\n#### 114",
+      "generated_tokens": 68
+    },
+    {
+      "id": "none-50639823",
+      "kind": "none",
+      "gold": "46",
+      "pred_answer": "46",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>45</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>46</OBJ>.</CL>\n#### 46",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-72580893",
+      "kind": "insert",
+      "gold": "31",
+      "pred_answer": "31",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>1</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>13</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>20</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>29</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>31</OBJ>.</CL>\n#### 31",
+      "generated_tokens": 120
+    },
+    {
+      "id": "none-505990649",
+      "kind": "none",
+      "gold": "110",
+      "pred_answer": "110",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>110</OBJ>.</CL>\n#### 110",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-811025873",
+      "kind": "insert",
+      "gold": "142",
+      "pred_answer": "142",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>22</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>66</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>70</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>140</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>142</OBJ>.</CL>\n#### 142",
+      "generated_tokens": 158
+    },
+    {
+      "id": "none-498467646",
+      "kind": "none",
+      "gold": "72",
+      "pred_answer": "72",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>72</OBJ>.</CL>\n#### 72",
+      "generated_tokens": 66
+    },
+    {
+      "id": "insert-764993920",
+      "kind": "insert",
+      "gold": "60",
+      "pred_answer": "62",
+      "correct": false,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>30</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>60</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>62</OBJ>.</CL>\n#### 62",
+      "generated_tokens": 93
+    },
+    {
+      "id": "none-253329108",
+      "kind": "none",
+      "gold": "44",
+      "pred_answer": "44",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>44</OBJ>.</CL>\n#### 44",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-397365169",
+      "kind": "insert",
+      "gold": "384",
+      "pred_answer": "384",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>16</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>32</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>64</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>192</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>384</OBJ>.</CL>\n#### 384",
+      "generated_tokens": 160
+    },
+    {
+      "id": "none-216424188",
+      "kind": "none",
+      "gold": "36",
+      "pred_answer": "36",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>2</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>18</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL>\n#### 36",
+      "generated_tokens": 64
+    },
+    {
+      "id": "insert-388266896",
+      "kind": "insert",
+      "gold": "391",
+      "pred_answer": "391",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>42</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>126</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>378</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>386</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>5</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>391</OBJ>.</CL>\n#### 391",
+      "generated_tokens": 160
+    },
+    {
+      "id": "none-390340793",
+      "kind": "none",
+      "gold": "144",
+      "pred_answer": "144",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>36</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>72</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>144</OBJ>.</CL>\n#### 144",
+      "generated_tokens": 99
+    },
+    {
+      "id": "insert-489939660",
+      "kind": "insert",
+      "gold": "216",
+      "pred_answer": "216",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>72</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>216</OBJ>.</CL>\n#### 216",
+      "generated_tokens": 66
+    },
+    {
+      "id": "none-449343385",
+      "kind": "none",
+      "gold": "130",
+      "pred_answer": "130",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>41</OBJ>.</CL> <CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>123</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>130</OBJ>.</CL>\n#### 130",
+      "generated_tokens": 96
+    },
+    {
+      "id": "insert-996627248",
+      "kind": "insert",
+      "gold": "34",
+      "pred_answer": "34",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>16</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>8</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>24</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>4</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>28</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>6</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>34</OBJ>.</CL>\n#### 34",
+      "generated_tokens": 120
+    },
+    {
+      "id": "none-518818849",
+      "kind": "none",
+      "gold": "51",
+      "pred_answer": "51",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 3</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>51</OBJ>.</CL>\n#### 51",
+      "generated_tokens": 35
+    },
+    {
+      "id": "insert-457038091",
+      "kind": "insert",
+      "gold": "34",
+      "pred_answer": "34",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Add</CORE> <OBJ>9</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>27</OBJ>.</CL> <CL><CORE>Add</CORE> <OBJ>7</OBJ>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>34</OBJ>.</CL>\n#### 34",
+      "generated_tokens": 62
+    },
+    {
+      "id": "none-380729606",
+      "kind": "none",
+      "gold": "48",
+      "pred_answer": "48",
+      "correct": true,
+      "valid_tags": true,
+      "generated": "<CL><CORE>Multiply</CORE> <MOD_MANNER>by 2</MOD_MANNER>.</CL> <CL><SUBJ>The running total</SUBJ> <CORE>is</CORE> <OBJ>48</OBJ>.</CL>\n#### 48",
+      "generated_tokens": 35
+    }
+  ]
+}

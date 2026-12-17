@@ -1,0 +1,36 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "format": "PEFT LoRA adapter (r=16, alpha=32, dropout=0.05)",
+  "adapters": [
+    {
+      "path": "gsm_lora",
+      "purpose": "SCR chain-of-thought on GSM8K",
+      "adapter_model_bytes": 1666133472,
+      "modules_to_save": ["embed_tokens", "lm_head"]
+    },
+    {
+      "path": "gsm_plain_lora",
+      "purpose": "plain token-level GSM8K CoT baseline",
+      "adapter_model_bytes": 35237104,
+      "modules_to_save": []
+    },
+    {
+      "path": "gsm_plain_lora_test",
+      "purpose": "200-example timing smoke test (not used for reported results)",
+      "adapter_model_bytes": 35237104,
+      "modules_to_save": []
+    },
+    {
+      "path": "ae_lora",
+      "purpose": "round-trip sentence <-> SCR autoencoder",
+      "adapter_model_bytes": 1666133472,
+      "modules_to_save": ["embed_tokens", "lm_head"]
+    },
+    {
+      "path": "interrupt_lora",
+      "purpose": "synthetic inserted-input continuation",
+      "adapter_model_bytes": 1666133472,
+      "modules_to_save": ["embed_tokens", "lm_head"]
+    }
+  ]
+}
