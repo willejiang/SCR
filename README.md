@@ -35,6 +35,8 @@ Git history (GitHub's per-file limit) and are distributed as GitHub Release
 assets; the configs, tokenizers, data, scripts, report, and metrics are in the
 repository.
 
+Weight archives: [SCR pilot v0.1](https://github.com/willejiang/SCR/releases/tag/v0.1-pilot)
+
 ## Key pilot results
 
 Model: Qwen2.5-0.5B-Instruct with LoRA. The round-trip and GSM8K pilots were
