@@ -1,0 +1,16 @@
+from window import *
+torch.set_num_threads(1)
+m=Window()
+x,o,g=get('cont',8,12,'cpu')
+o=o.repeat(5,1,1)[:9]
+h=m(x,o)
+assert h[0].shape==(8,10,5)
+assert torch.allclose(h[0][:,:2],m(x,o[:1])[0],atol=1e-5)
+h[0].sum().backward()
+assert torch.isfinite(m.emb.weight.grad).all()
+print('window shape causality gradient OK')
+x,o,g=pack(batch("cont",8,9,73033),"cpu")
+h=m(x,o)
+assert window_predict(h).shape==(8,10,10)
+assert torch.equal(window_predict(h),torch.stack([predict([q[:,j] for q in h]) for j in range(10)],1))
+assert window_predict(m(x,o[:3])).shape==(8,4,10)
