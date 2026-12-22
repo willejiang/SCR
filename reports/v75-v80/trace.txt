@@ -1,0 +1,14 @@
+motion block weights (%) [0.0, 99.989522]
+block 0 row 2 QK -1.3161  address 0.0000  weight 0.000308%
+block 0 row 3 QK -1.0376  address 9.9990  weight 8.961218%
+block 1 row 2 QK 1.2807  address 9.9990  weight 91.034439%
+endpoint block weights (%) [0.0, 0.011729, 99.98827]
+block 0 row 2 QK 1.3315  address 0.0000  weight 0.001757%
+block 0 row 3 QK 2.2668  address 9.9999  weight 98.581749%
+block 1 row 2 QK -2.6693  address 9.9999  weight 0.708098%
+block 2 row 2 QK -2.6692  address 9.9996  weight 0.707911%
+swap block weights (%) [0.0, 0.011729, 99.98827]
+block 0 row 2 QK 1.3315  address 9.9986  weight 98.190620%
+block 0 row 3 QK 2.2668  address 0.0013  weight 0.011389%
+block 1 row 2 QK -2.6693  address 0.0013  weight 0.000082%
+block 2 row 2 QK -2.6692  address 9.9984  weight 1.796683%

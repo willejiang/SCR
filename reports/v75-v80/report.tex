@@ -1,0 +1,267 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{16565D}
+\newcommand{\key}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\title{Entity References in Continuous Concept Generation\\
+and Their Limits under Repeated Revisions}
+\author{Structured Concept Representation Project\\
+Interim research report \enspace $\vert$ \enspace Experiments v75--v80b}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a model generate a new structured concept in one pass and use a reference
+inside it to retrieve an earlier fact? We test this question on a controlled
+spatial task. Each prediction contains four parallel rows of continuous
+distributions over content, role, and pointer fields. Changing only the
+pointer in a predicted motion block redirects the next position prediction
+in all 512 paired trials of a follow-up evaluation. The pointer identifies
+an entity, leaving the reader to select a particular mention. This distinction
+matters when reports repeatedly revise one event. At revision 512, only
+3 of 32 runs yield the correct two-block answer with full history.
+Retaining the original scene and six recent blocks yields 26 of 32 in a
+post-hoc read intervention. These results isolate a retrieval problem in a
+small supervised system. Open-language reasoning remains untested.
+\end{abstract}
+
+\section{What counts as a new concept?}
+We study a narrower question than whether latent reasoning improves language
+models. We ask whether a generated block can be inspected, edited, and
+reused without decoding it into tokens. Earlier experiments repeatedly
+overwrote a fixed scene. Here the model appends an event or inference to
+an immutable history. Continuous feedback is related to
+Coconut~\cite{coconut}. Our unit has multiple supervised fields, and we
+intervene on one field at a time.
+
+\begin{figure}[h]
+\centering
+\setlength{\fboxsep}{5pt}
+\small
+\begin{tabular}{@{}c@{\quad$\longrightarrow$\quad}c@{\quad$\longrightarrow$\quad}c@{}}
+\fbox{\shortstack{\key{Input event $Z_1$}\\Bob pushes blue right}}&
+\fbox{\shortstack{\key{Predicted $Z_2$}\\Blue moves right}}&
+\fbox{\shortstack{\key{Predicted $Z_3$}\\Blue reaches cell 4}}\\
+\end{tabular}
+\caption{One recorded trajectory. A separate input scene gives blue cell 3
+and green cell 7. The event and scene are encoded by the simulator.
+Each subsequent block takes one model call. English labels are readouts.}
+\end{figure}
+
+\paragraph{Task.}
+Two boxes start in distinct cells from 2 to 8 on a nine-cell line, at
+least two cells apart. A report specifies an actor, a target, and either a
+left push, a right push, or a blocked push. The target moves one cell unless
+blocked. We score both the motion and the resulting position, including the
+decision to continue and then stop. The simulator supplies neither output.
+The grammar, event boundary, and identity codes are given. The system
+does not parse the English sentence in Figure~1.
+
+\paragraph{Splits.}
+For familiar addresses, we partition start pairs by their sum modulo five
+(test 0, development 1, training otherwise). Training uses codes 1--8.
+The novel-address split uses codes 9--15 and allows all legal start pairs.
+It tests a different axis of generalization. Unless specified, a count out
+of 512 denotes 256 scenes run with two training seeds. The two runs on a
+scene share its input. These are descriptive counts, not independent draws.
+
+\newpage
+\section{Two decisions behind a pointer}
+A block $Z_i$ has four rows $z_{ir}=[c_{ir},r_{ir},p_{ir}]$ with widths
+32, 16, and 16. Each field is a categorical distribution. The pointer
+includes a null entry and 15 entity codes. We write $p^+$ for the non-null
+coordinates. Inputs are one-hot. Predictions remain continuous until
+scoring. A shared read, a local row network, and four learned output queries
+produce all rows in parallel. Training randomizes row order and minimizes
+field negative log likelihood over the best of 24 row permutations,
+plus 0.2 times binary stop loss.
+
+\paragraph{Which block supplies the next query?}
+The v77 reader uses the last block. The repaired v80b reader assigns
+a sigmoid relevance $g_i$ to each block from pooled content and role.
+It constructs a four-row focus $F$ from all submitted blocks,
+\begin{equation}
+ w_i=g_i\prod_{j>i}(1-g_j),\qquad F=\sum_i w_i Z_i .
+\end{equation}
+The weights can sum to less than one. This mechanism prefers later
+relevant blocks. Mixing corresponding row indices across differently
+ordered blocks can blend unrelated rows. A focused row has no guaranteed
+unique source time.
+
+\paragraph{Which earlier fact should the model read?}
+Let $x=[c,r]$, $a=(i,r)$ index a history row, and $v_a$ be one minus
+its empty-content probability. The reader forms one shared query
+$q=W_q\sum_j x_{F,j}+b_q$ and row keys $k_a=W_k x_a+b_k$. It uses
+\begin{equation}
+ s_a=\frac{q^\top k_a}{\sqrt{32}}
+       +10\left(\sum_j p^+_{F,j}\right)^\top p^+_a
+       +\log\max(v_a,10^{-12}),\qquad
+ h=\sum_a\softmax(s)_a\,V(x_a).
+\end{equation}
+The factor 10 is fixed by design. The keys have no contextual, time,
+or position input. If two rows match in all three fields, their scores
+are identical for every query. Recency in the focus cannot break this
+tie among candidate keys. The read still distinguishes many rows about
+the same entity when their content or roles differ.
+
+\paragraph{Which address should the new row carry?}
+A separate learned query for each output row attends to the four rows of
+$F$ and two options, null and create. For its six softmax weights $\pi$,
+\begin{equation}
+ p'_j=\sum_{r=1}^{4}\pi_{jr}p_{F,r}
+      +\pi_{j,\mathrm{null}}e_0+\pi_{j,\mathrm{create}}\hat p_j .
+\end{equation}
+The output stores the resulting entity distribution. It discards the
+identity of the selected source row. A pointer network could instead
+predict a distribution over input positions~\cite{ptr}. Both representations
+can coexist.
+
+\paragraph{Cache contract.}
+Each row contributes projected keys and values, address coordinates,
+and validity. The repaired reader also retains submitted blocks for
+Eq.~(1). Temporary generation queries never enter the cache. Rebuilding
+from submitted blocks after edits and across 512 interleaved calls per
+seed gave zero decision flips and zero measured output difference in
+v80b. This is a numerical replay test. Earlier inputs remain available,
+so replay alone cannot prove dependence on the intermediate block.
+
+\newpage
+\section{Interventions and controls}
+\paragraph{Training and evaluation.}
+We use small networks trained on Colab T4s. Each arm must solve eight
+training scenes before a fresh formal run. The initial block predictor
+(v75) uses 1,800 AdamW updates, the copy model (v77) uses 1,200, and both
+use batches of 128 and teacher prefixes for approximately the first fifth
+of training. Evaluation feeds back predictions. The repaired model freezes
+v77 and trains only a selector for 400 updates using explicit relevance
+labels. The original jointly trained reader failed on the clean sequence.
+Its training schedule always inserted a blank or unrelated packet before
+prediction. Matching this schedule alone did not repair both seeds.
+
+\begin{table}[h]
+\centering\small
+\caption{Exact two-block answers including stopping. The two address
+columns use different position pools. Arms differ in supervision and
+budget. Each stage shares inputs across its own controls.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Model & Familiar addresses & Novel addresses\\
+\midrule
+v75 ordinary read & 506/512 & 0/512\\
+v75 address-biased read & 512/512 & 0/512\\
+v77 copy, address term disabled & 80/512 & 186/512\\
+v77 copy and address term & 512/512 & 512/512\\
+v80 joint selector & 0/512 & 0/512\\
+v80b frozen generator with supervised selector & 512/512 & 512/512\\
+Two-layer serial field Transformer & 141/512 & 0/512\\
+\bottomrule
+\end{tabular*}
+\end{table}
+The disabled v77 control removes the only address input to the history
+reader. It can copy the identity but lacks the information needed to
+associate a position with it. The serial model emits 25 discrete fields
+including padding and termination. Two parallel calls versus 25 serial
+calls do not establish a wall-clock speedup.
+
+\paragraph{Bob moves the blue box.}
+In seed 7701, the first call assigns 99.9895\% of focus weight to the
+input event. The copy head assigns 99.9972\% to focused row 2. These
+are distinct quantities. On the second call, the motion block receives
+99.9883\% of focus weight. Table~2 shows the history read for that call.
+Both references to the box receive almost the same entity bonus as
+the scene row. Content and role distinguish the position from the object.
+
+\begin{table}[h]
+\centering\small
+\caption{Frozen v80b replay. The address edit changes only the pointer of
+the predicted object. Percentages cover a subset of all history rows.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Candidate & Scaled $q^\top k$ & Address bonus & Original & After edit\\
+\midrule
+Scene, green at 7 & 1.332 & 0.000 & 0.002\% & 98.191\%\\
+Scene, blue at 3  & 2.267 & 10.000 & 98.582\% & 0.011\%\\
+Push, object row & $-2.669$ & 10.000 & 0.708\% & $<0.001$\%\\
+Motion, object row & $-2.669$ & 10.000 & 0.708\% & 1.797\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Counterfactuals.}
+A green-box pointer from a paired model prediction changes the endpoint
+from blue at 4 to green at 8. Transplanting only leftward content gives
+blue at 2. Across the follow-up familiar-address sample, each edit yields
+512/512 expected endpoints. Removing the pointer yields 19/512 correct
+original endpoints. Clearing the whole motion block yields 0/512.
+The deletions are off-distribution. The donor edits provide stronger
+evidence of selective control.
+
+\newpage
+\section{Why a correct cache can still give a wrong answer}
+When a new report marks the push as blocked, v80b revises the motion to
+stationary and returns cell 3. It corrects all 394 familiar-address runs
+that were initially correct and required a change. It also solves all
+512 runs with 512 unrelated readings before the push. Repeated revisions
+of the \emph{same} push are much harder. Each round independently selects
+the original report or a blocked version, then appends two model predictions.
+We score stop errors and retain both predictions for the stress test.
+
+\begin{table}[h]
+\centering\small
+\caption{Post-hoc read interventions at revision 512, on 16 streams per
+seed. Each row keeps the initial scene and current report. Attention is
+the mean mass on the target's original position during endpoint prediction.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Additional history visible & Position attention & Exact answer\\
+\midrule
+All earlier reports and predictions & 3.29\% & 3/32\\
+Earlier reports only & 8.17\% & 4/32\\
+Earlier predictions only & 4.67\% & 3/32\\
+Six most recent blocks & 74.24\% & 26/32\\
+None & 90.97\% & 32/32\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At round 1 the mean position mass was 90.88\%. At round 256 only 1/32
+full-history runs were correct. None remained correct throughout 512
+rounds. Removing old entries changes both retrieval and focus, so the
+intervention cannot isolate one mechanism. Old events are dispensable
+by construction here. A policy that deletes them would fail on tasks
+requiring cumulative evidence.
+
+\paragraph{Independent probes.}
+In a separate two-row writer (v78), split gates with shared attention and
+split attention both retained familiar assignments for 512 updates.
+Only 21/512 and 24/512 novel-address endpoints survived, respectively.
+The shared-gate baseline failed its training gate. In a separate lexical
+autoencoder (v79), pairwise scores improved parent attachment from
+39.53 to 46.50\% in English and 41.33 to 44.68\% in Chinese on up to
+eight words per example from UD English GUM and Chinese GSD v2.16.
+Only 11/512 and 0/512 predicted every field correctly. Neither probe is
+part of v80b. No experiment establishes unrestricted language understanding.
+
+\paragraph{Next test.}
+Compare persistent entity codes with explicit mention links and a hybrid.
+Hold the entity fixed while changing the requested time, source, or event.
+Include cases where the original report matters and cases where a correction
+supersedes it. A contextual Transformer can use position and preceding
+context~\cite{transformer,rope}, but retrieval remains fallible~\cite{lost}.
+An explicit link could make selection inspectable. Whether the model
+learns the correct link remains an empirical question.
+
+\begingroup\small
+\begin{thebibliography}{5}\setlength{\itemsep}{1pt}
+\bibitem{coconut} S. Hao et al. Training Large Language Models to Reason in a Continuous Latent Space. \href{https://arxiv.org/abs/2412.06769}{arXiv:2412.06769}, 2024.
+\bibitem{ptr} O. Vinyals, M. Fortunato, and N. Jaitly. Pointer Networks. NeurIPS, 2015.
+\bibitem{transformer} A. Vaswani et al. Attention Is All You Need. NeurIPS, 2017.
+\bibitem{rope} J. Su et al. RoFormer: Enhanced Transformer with Rotary Position Embedding. \href{https://arxiv.org/abs/2104.09864}{arXiv:2104.09864}, 2021.
+\bibitem{lost} N. F. Liu et al. Lost in the Middle: How Language Models Use Long Contexts. TACL, 2024.
+\end{thebibliography}
+\endgroup
+\end{document}
