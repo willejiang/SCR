@@ -1,0 +1,72 @@
+# D1 解码函数数学可行性审阅
+
+## 核心思路
+- 利用 LayerNorm 的仿射不变性：`(x-b)/w` 消除权重/偏置后，再投影掉 `combine.bias` 所张成的 1 维子空间，从而在 32 维 token 嵌入上做最近邻查找。
+- 假设 stride-4 分组后每个 token 位置恰好被同一 `Linear(96,32)` 处理，且最多 4 个 token 时无碰撞，可对 mask 内每个位置独立 top-1。
+
+## 关键限制
+
+### 1. **LayerNorm 还原公式错误方向**
+```python
+blocks = ((x-layer.bias)/layer.weight)   # 应为 (x - bias)/weight
+```
+LayerNorm 是 `y = (x - μ)/σ · w + b`。想反推归一化前的 x 需要**逆**这一步：`(x - b)/w` 是对 **y** 操作得到的是 `(x-μ)/σ` 的逐元素值——**这是对的编码方向，但前提是 x 已是 LayerNorm 输出**。若 `x` 是 LayerNorm **输入**（128 维动态分组解包），此处就整体错位。需澄清 `x` 的语义；代码注释与 `codec.c[1]` 暗示 x 是 LayerNorm **输出**（下游），但 `decode(x,...)` 名为 decode 又像上游。**这是最需要澄清的一点——符号方向可能反了**。
+
+### 2. **`proj` 只去掉 1 维 bias，未去掉 token 空间的公共分量**
+- `basis = qr([1, combine.bias])` 张成 2 维子空间（ones 与 bias，若非共线）。
+- `proj` 同时投影掉 **ones** 和 **bias** 方向。投影掉 ones 方向 = 减均值，是合理的（LayerNorm 均值不变性）。
+- 但 `combine.bias` 本身只在 combine 输出端加一次；在 32 维 token 嵌入空间中它的形状需要与 `combine.weight[:, :32].T` 的输出维一致才有意义。**若 `combine.bias` 形状 ≠ 32，`qr` 那行会维度不匹配**。
+- 更关键：`table @ combine.weight[:,:32].T` 假设 `combine` 是 `Linear(32, V)` 或类似；若 `combine` 是 `Linear(32, V)`，`weight` 形状是 `(V,32)`，`[:, :32]` 切成 `(V,32)` 仍 OK，但**乘法顺序 `table @ W.T` 得到 `(N_tokens, V)`** —— 对每个位置做 top-1 取 V 维 → 返回词表索引，语义上行得通。
+
+### 3. **`top(proj(blocks[mask]), proj(table_mat))` 的语义**
+- `blocks[mask]` 形状 `(K, 32)`，`table_mat` 形状 `(N_tab, V)`（或 `(N_tab, 32)` 若 combine 之后还有别的）。**两者若都是 32 维才能做内积 top-1**；若 table_mat 是 V 维，`proj` 的 basis 是 32 维的，维度不匹配会报错。**需确认 `codec.combine.weight[:, :32].T` 的列数 = 32**，否则 `@basis` 崩溃。
+
+### 4. **stride-4 无碰撞仅对 `len ≤ 4` 成立**
+代码 `sel=(lens>1)&(lens<=4)` 正确限定了范围。但：
+- 4 个 token 恰好铺满 4 组，每组 1 个 token，确实无碰撞。
+- **但 `len>4` 时该路径被跳过 → y 保持 -1**，测试中 `n=5` 行会全黑。这是设计限制而非 bug，但用户需知。
+- `len==1` 走 `single(table)`，与多 piece 路径的 `proj` 归一化**不一致**（single 未投影）。可能引入系统偏差。
+
+### 5. **`old.clone()` 后被 `sel` 无条件覆盖为 -1**
+```python
+y[sel] = -1
+```
+对 `sel` 为 True 的行整体清空后再填 mask 位置。若 `lens` 向量某些行 >4 但旧解码已有有效 token（`old` 非 -1），这些会被**永久清成 -1**。对 `len>4` 的行 `mask` 全 False，`y` 变 -1 —— 即**放弃已知结果**。若下游拿 `old` 作 fallback 应保留；当前直接丢弃，退化为“长序列无法解码”。
+
+### 6. **`top` 的分组维度**
+`top(x[sel], single(table))` 若 `top` 是 argmax 内积，`single(table)` 需是 `(V, 32)`；但 `table` 是“完整词片表的 32 维降维”，形状应为 `(N_tab, 32)`。`single` 可能取第一个特殊 token，**若 `N_tab` 含 padding/特殊符，`single` 取错位置会错**。
+
+### 7. **数值稳定性**
+- `(x-b)/w` 遇到 `w=0`（LayerNorm 权重退化）会 `inf/nan`。极少见但无保护。
+- `proj` 用 `torch.linalg.qr` 在 float 低精度下可能不稳定，建议 `float64` 或显式正则。
+
+### 8. **`top` 中 `proj(blocks[mask])` 一次处理 K 行未按行归一化**
+内积 top-1 对**每行尺度敏感**。LayerNorm 输出行已归一化（单位方差），但 `blocks = (x-b)/w` **去掉了 w**，行尺度变为 `1/w` 逐维缩放，不同 token 间尺度不一。`proj` 去掉等向分量后更不保证尺度一致 → **跨位置 top-1 的置信度不可比**。若目的是分类，通常应先 `F.normalize`。
+
+### 9. **shape/广播假设**
+```python
+y[:, :4][mask] = top(...)
+```
+`y[:, :4]` 是 view，`[mask]` 布尔索引赋值应 OK，但若 `top` 返回形状 `(K,)` 与 `mask` 的 True 数一致才生效。**`mask` 展平时行序需与 `blocks[mask]` 一致**——两者都按 `(batch*4)` 展平则对齐，需确认。
+
+### 10. **`combine.bias` 与 `layer.bias` 语义叠加**
+假设 `x = combine(linear(groups)) + combine.bias`，再 `LayerNorm(x)`。逆推时 `(x_ln - layer.bias)/layer.weight = (x_combine - μ)/σ`。**用户代码假设 μ=0,σ=1**（未还原），但 LayerNorm 的 μ,σ 是**逐样本 per-128-dim**的——**完全未恢复**。这是最大数学漏洞：
+- `proj` 只去常量方向，**没有乘以 σ 或加回 μ**。
+- 因此 `blocks` 与 `table` 仍相差 per-sample 的仿射变换（至少是 σ 缩放 + 可能的 μ 平移）。**除非 D1 强制 σ=1,μ=0 或 table 也是在归一化后空间定义**，否则 top-1 是盲的。
+- 测试中 `len 2..4` 的准确率若接近 100%，说明实际上 σ,μ 对 top-1 不影响（尺度因子等乘对 argmax 不变）——但 **μ 平移会致命**，除非 table 也平移。`proj` 投影掉 ones 方向恰好**同时消除 μ 与 table 均值**，这是 `proj` 的真正数学依据。**注释说 “remove unknown global scale, mean” —— scale 未真的被去除**（scale 仍影响 cos 相似度 vs 欧氏距离；用内积 top-1 时,scale 是纯正因子不影响排序，**所以内积 top-1 对 per-row scale 免疫**——这点是对的,注释正确）。
+
+## 结论
+
+| 项 | 状态 |
+|---|---|
+| 尺度因子（正数）对 argmax 不变 | ✅ 数学成立 |
+| ones 方向投影消除 per-sample mean | ✅ 成立 |
+| `combine.bias` 投影 | ⚠️ 需确认形状为 32 |
+| LayerNorm σ 恢复 | ✅ 无需（内积排序不变） |
+| `x` 是 LN 输出还是输入 | ❌ **最大歧义,符号可能反** |
+| `len>4` 回退策略 | ❌ 直接清为 -1，丢失旧结果 |
+| `single(table)` 与投影路径一致性 | ⚠️ 可能不一致 |
+| 无 per-position L2 归一化 | ⚠️ 跨位置不可比（若 `top` 用 cos 距离则暴露）|
+| `sel` 行整体清 -1 | ❌ 覆盖 `old`，长序列退化 |
+
+**建议优先确认**：(1) `x` 是 LayerNorm 输出（则公式对）还是输入（则需改为 `x*weight+bias`）；(2) `combine.weight[:,:32]` 列数为 32；(3) `len>4` 是否应保留 `old`；(4) `top` 使用内积还是欧氏/cos——若 cos 则需先 `normalize`，且 scale 不变性失效。

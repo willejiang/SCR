@@ -1,0 +1,147 @@
+n 190 native 53.68 25.79
+GPU vs CPU word agreement 378 of 380
+C 303 before after gains regressions 228 303 75 0
+C 77 before after gains regressions 45 74 30 1
+C 380 before after gains regressions 273 377 105 1
+joint 55 190
+joint 107 190
+repair 0 用餐  eat
+repair 2  controlled  connecting
+repair 5 last Last
+paired delta vs GPU [np.float64(27.89), 21.05, 34.21]
+both wrong,role wrong only,head wrong only,lex only,correct 14 33 34 2 107
+87 joint 58 both 58
+103 joint 49 both 51
+19 joint 12 both 13
+conditional R 44 44
+conditional P 17 17
+GPU vs CPU word agreement 380 of 380
+D 303 before after gains regressions 227 303 76 0
+D 77 before after gains regressions 44 75 31 0
+D 380 before after gains regressions 271 378 107 0
+joint 57 190
+joint 106 190
+repair 0 用餐  eat
+repair 2  controlled  connecting
+repair 5 last Last
+paired delta vs GPU [np.float64(25.79), 20.0, 32.11]
+both wrong,role wrong only,head wrong only,lex only,correct 21 31 31 1 106
+87 joint 56 both 56
+103 joint 50 both 51
+19 joint 8 both 8
+conditional R 36 36
+conditional P 13 13
+GPU vs CPU word agreement 380 of 380
+E 303 before after gains regressions 227 303 76 0
+E 77 before after gains regressions 45 76 31 0
+E 380 before after gains regressions 272 379 107 0
+joint 60 190
+joint 119 190
+repair 0 用餐  eat
+repair 2  controlled  connecting
+repair 5 last Last
+paired delta vs GPU [np.float64(31.05), 24.74, 37.37]
+both wrong,role wrong only,head wrong only,lex only,correct 18 25 27 1 119
+87 joint 61 both 61
+103 joint 58 both 59
+19 joint 11 both 12
+conditional R 43 43
+conditional P 20 20
+D joint vs C [np.float64(-0.53), -6.32, 5.26]
+E joint vs C [np.float64(6.32), -0.53, 13.68]
+answers-20111106015552AAj6rCu_ans-0004 you live in NZ and you eat McDonald s ice cream ?
+gold cream PATIENT eat other live
+A eat eat
+B8 pair eat open cream PATIENT eat address eat
+B16 pair eat open cream PATIENT eat address eat
+B24 pair eat open cream OTHER eat address eat
+C pair eat open cream PATIENT 用餐 address eat
+D pair eat open cream PATIENT 用餐 address eat
+E pair eat open cream PATIENT 用餐 address eat
+decoded gold positions C cream eat
+decoded gold positions D cream eat
+decoded gold positions E cream eat
+reviews-216281-0005 He was very clean , very nice to work with and gave a very reasonable price .
+gold price PATIENT gave other work
+A gave gave
+B8 pair gave open price PATIENT gave address gave
+B16 pair gave open price PATIENT gave address gave
+B24 pair gave open price PATIENT gave address gave
+C pair gave open July OTHER gave address gave
+D pair gave open July OTHER gave address gave
+E pair gave open July PATIENT gave address gave
+decoded gold positions C price gave
+decoded gold positions D price gave
+decoded gold positions E price gave
+reviews-138249-0002 I have use them four times for fixing items from pushing out a dent in a bumper to fixing the fender on my beloved Miata .
+gold dent PATIENT pushing other use
+A pushing use
+B8 pair pushing open dent PATIENT fixing address fixing
+B16 pair pushing open dent PATIENT fixing address fixing
+B24 pair pushing open dent PATIENT fixing address fixing
+C pair pushing open 泯 PATIENT 讪 address fixing
+D pair pushing open 泯 PATIENT 讪 address fixing
+E pair pushing open 泯 PATIENT 讪 address fixing
+decoded gold positions C dent pushing
+decoded gold positions D dent pushing
+decoded gold positions E dent pushing
+newsgroup-groups.google.com_n3td3v_e874a1e5eb995654_ENG_20060120_052200-0004 Web giant Google is resisting an attempt by the US to force it to reveal what users are searching for .
+gold Google AGENT resisting other searching
+A resisting searching
+B8 pair resisting open Google AGENT resisting address resisting
+B16 pair resisting open Google AGENT resisting address resisting
+B24 pair resisting open Google AGENT resisting address resisting
+C pair resisting open Google AGENT savoir address resisting
+D pair resisting open Google AGENT savoir address resisting
+E pair resisting open Google OTHER savoir address resisting
+decoded gold positions C Google resisting
+decoded gold positions D Google resisting
+decoded gold positions E Google resisting
+w02004021 德國Obermarsberg具有歷史性的市政廳建於13世紀，並在三十年戰爭後進行了修補。
+gold 修補 PATIENT 進行 other 具有
+A 進行 具有
+B8 pair 進行 open 修補 ROOT 進行 address 進行
+B16 pair 進行 open 修補 PATIENT 進行 address 進行
+B24 pair 進行 open 修補 PATIENT 進行 address 進行
+C pair 進行 open 修rections PATIENT Pandora address 進行
+D pair 進行 open 修rections PATIENT Pandora address 進行
+E pair 進行 open 修rections PATIENT Pandora address 進行
+decoded gold positions C 修補 進行
+decoded gold positions D 修補 進行
+decoded gold positions E 修補 進行
+w01002075 2019年世界大學生冬季運動會將由雅茨克舉辦。
+gold 運動會 AGENT 由 other 舉辦
+A 由 舉辦
+B8 pair 由 open 運動會 AGENT 由 address 由
+B16 pair 由 open 運動會 AGENT 由 address 由
+B24 pair 舉辦 open 運動會 AGENT 舉辦 address 舉辦
+C pair 舉辦 open 運動會 OTHER 舉辦 address 舉辦
+D pair 舉辦 open 運動會 AGENT 舉辦 address 舉辦
+E pair 由 open 運動會 AGENT 由 address 由
+decoded gold positions C 運動會 由
+decoded gold positions D 運動會 由
+decoded gold positions E 運動會 由
+w01076039 對自由的保障保證了能化解公共內部的緊張關係，把帝國轉變為更和諧的地方。
+gold 保障 AGENT 轉變 other 為
+A 為 為
+B8 pair 轉變 open 保障 PATIENT 轉變 address 轉變
+B16 pair 轉變 open 保障 OTHER 保證 address 保證
+B24 pair 轉變 open 保障 PATIENT 化解 address 化解
+C pair 轉變 open 刚刚 OTHER 整洁 address 化解
+D pair 轉變 open 刚刚 AGENT 整洁 address 化解
+E pair 轉變 open 刚刚 AGENT 整洁 address 化解
+decoded gold positions C 保障 轉變
+decoded gold positions D 保障 轉變
+decoded gold positions E 保障 轉變
+w01091045 除了直接作為食物以外，動物還能提供皮毛，同時它們的糞便還能作為肥料。
+gold 動物 AGENT 提供 other 除
+A 提供 提供
+B8 pair 提供 open 動物 AGENT 提供 address 提供
+B16 pair 除 open 動物 AGENT 作 address 作
+B24 pair 提供 open 動物 OTHER 糞便 address 糞便
+C pair 提供 open 動物 AGENT 提供 address 提供
+D pair 提供 open 動物 AGENT 提供 address 提供
+E pair 提供 open 動物 AGENT 作 address 作
+decoded gold positions C 動物 提供
+decoded gold positions D 動物 提供
+decoded gold positions E 動物 提供

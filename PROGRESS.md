@@ -387,3 +387,8 @@ v93 已完成，见 tensor_scr/grain_v93/README.md 和 DIAGNOSTIC.md。固定 Ke
 ## v94 成员级编辑与独立地址
 
 v94 完成。D 条件交换准确但初始读取和词汇仍弱。分组交并比37.46%→41.59%，两个种子不足以断言稳定。参阅 tensor_scr/key_v94/BRIEF.md、EXAMPLES.md 和 README.md。建议保留 D 接口与 B 重构对照，另测自主定位，暂未启动。
+
+
+## v95–99 读取与词汇诊断
+
+v95–99 已完成。见 tensor_scr/locate_v95/README.md。冻结同一结构修改词汇读出显著改善。下一轮建议固定监督只换层并消融上下文，未启动。

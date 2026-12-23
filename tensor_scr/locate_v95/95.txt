@@ -1,0 +1,85 @@
+panel 95
+n 574 nearest 83.62 A balanced, strict, top1 valid 55.57 27.18 100.0
+B8 pair=90.77 head=75.61 role=80.66 both=64.81
+B16 pair=90.77 head=78.4 role=78.4 both=63.94
+B24 pair=85.37 head=70.21 role=73.52 both=56.1
+C pair=88.85 head=73.34 role=76.48 both=60.1 words=52.44 joint=34.32
+D pair=89.9 head=75.44 role=74.91 both=61.15 words=51.74 joint=33.62
+E pair=90.94 head=76.48 role=77.53 both=62.37 words=52.44 joint=34.15
+n 264 nearest 89.39 A balanced, strict, top1 valid 54.55 23.11 100.0
+B8 pair=94.32 head=85.23 role=83.33 both=74.62
+B16 pair=95.83 head=88.64 role=81.82 both=75.0
+B24 pair=89.77 head=79.55 role=73.86 both=64.02
+C pair=91.67 head=80.68 role=79.55 both=68.56 words=50.0 joint=38.26
+D pair=92.42 head=85.23 role=78.41 both=70.83 words=50.0 joint=38.26
+E pair=94.32 head=85.61 role=79.55 both=72.35 words=50.0 joint=37.88
+n 310 nearest 78.71 A balanced, strict, top1 valid 56.45 30.65 100.0
+B8 pair=87.74 head=67.42 role=78.39 both=56.45
+B16 pair=86.45 head=69.68 role=75.48 both=54.52
+B24 pair=81.61 head=62.26 role=73.23 both=49.35
+C pair=86.45 head=67.1 role=73.87 both=52.9 words=54.52 joint=30.97
+D pair=87.74 head=67.1 role=71.94 both=52.9 words=53.23 joint=29.68
+E pair=88.06 head=68.71 role=75.81 both=53.87 words=54.52 joint=30.97
+n 73 nearest 0.0 A balanced, strict, top1 valid 56.16 28.77 100.0
+B8 pair=80.82 head=58.9 role=75.34 both=46.58
+B16 pair=73.97 head=63.01 role=73.97 both=47.95
+B24 pair=80.82 head=65.75 role=68.49 both=53.42
+C pair=76.71 head=54.79 role=71.23 both=43.84 words=50.68 joint=26.03
+D pair=79.45 head=65.75 role=64.38 both=45.21 words=50.68 joint=23.29
+E pair=79.45 head=67.12 role=69.86 both=47.95 words=50.68 joint=26.03
+B16 pair vs C [np.float64(1.92), -0.87, 4.7] wins losses 37 26
+B16 head vs C [np.float64(5.05), 1.22, 8.89] wins losses 77 48
+B16 role vs C [np.float64(1.92), -1.74, 5.57] wins losses 61 50
+B16 both vs C [np.float64(3.83), 0.0, 7.84] wins losses 80 58
+B24 pair vs C [np.float64(-3.48), -6.62, -0.35] wins losses 31 51
+B24 head vs C [np.float64(-3.14), -6.97, 0.7] wins losses 55 73
+B24 role vs C [np.float64(-2.96), -6.28, 0.35] wins losses 42 59
+B24 both vs C [np.float64(-4.01), -8.01, 0.17] wins losses 59 82
+D pair vs C [np.float64(1.05), -1.57, 3.66] wins losses 31 25
+D head vs C [np.float64(2.09), -1.39, 5.4] wins losses 55 43
+D role vs C [np.float64(-1.57), -4.53, 1.57] wins losses 37 46
+D both vs C [np.float64(1.05), -2.44, 4.7] wins losses 61 55
+D words vs C [np.float64(-0.7), -1.39, -0.17] wins losses 0 4
+D joint vs C [np.float64(-0.7), -3.31, 1.92] wins losses 26 30
+E pair vs C [np.float64(2.09), -0.52, 4.71] wins losses 37 25
+E head vs C [np.float64(3.14), -0.7, 6.97] wins losses 71 53
+E role vs C [np.float64(1.05), -1.92, 4.18] wins losses 43 37
+E both vs C [np.float64(2.26), -1.74, 6.45] wins losses 75 62
+E words vs C [np.float64(0.0), -0.52, 0.52] wins losses 1 1
+E joint vs C [np.float64(-0.17), -2.96, 2.79] wins losses 33 34
+answers-20111108102205AArwNzY_ans-0003 Which airlines should I look into and when should I buy my ticket ?
+gold ticket PATIENT buy other look
+A buy look
+B8 pair buy open ticket PATIENT buy address buy
+B16 pair buy open ticket PATIENT buy address buy
+B24 pair buy open ticket PATIENT buy address buy
+C pair buy open PA PATIENT buy address buy
+D pair buy open PA PATIENT buy address buy
+E pair buy open PA PATIENT buy address buy
+email-enronsent27_02-0011 When you discussed it , i was trying to think back to our remedies and discussions but the 3 years have made it difficult .
+gold you AGENT discussed other made
+A discussed discussed
+B8 pair discussed open you AGENT discussed address discussed
+B16 pair discussed open you AGENT discussed address discussed
+B24 pair discussed open you AGENT discussed address discussed
+C pair discussed open you AGENT discussed address discussed
+D pair discussed open you AGENT discussed address discussed
+E pair discussed open you AGENT discussed address discussed
+w01070034 另外四個標記分別給出了在夏季和冬季時，滿月的最小和最大傾斜角。
+gold 標記 AGENT 給出 other 傾斜角
+A 給出 給出
+B8 pair 給出 open 標記 AGENT 給出 address 給出
+B16 pair 給出 open 標記 AGENT 最小 address 最小
+B24 pair 給出 open 標記 CLAUSE 給出 address 給出
+C pair 給出 open _start Pandora CLAUSE 給出 address 給出
+D pair 給出 open _start Pandora CLAUSE 給出 address 給出
+E pair 給出 open _start Pandora CLAUSE 給出 address 給出
+n05003010 消息來源表示這是“100%屬於科斯佩達爾”的。
+gold 來源 AGENT 表示 other 屬
+A 屬 屬
+B8 pair 表示 open 來源 AGENT 表示 address 表示
+B16 pair 表示 open 來源 CLAUSE 表示 address 表示
+B24 pair 表示 open 來源 CLAUSE 表示 address 表示
+C pair 表示 open 來源 CLAUSE 表示 address 表示
+D pair 表示 open 來源 CLAUSE 表示 address 表示
+E pair 表示 open 來源 CLAUSE 表示 address 表示

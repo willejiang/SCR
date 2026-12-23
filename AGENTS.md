@@ -217,3 +217,8 @@ tensor_scr/grain_v93 先核验 INPUTS、SOURCES、scr9301 的 SHA256SUMS 和 REM
 ## v94 成员级编辑与独立地址
 
 tensor_scr/key_v94 先核验 INPUTS、SOURCES、ANALYSIS、scr9401 与 scr9402 内的 SHA256SUMS 和 REMOTE。正式为 scr9402。区分条件成功、全部编辑、两端词汇和整图。D 的限定交换由结构保证，勿表述为自主编辑。测试已用。v94 D1 指加编辑损失，与冻结 v91 D1 区分。
+
+
+## v95–99 读取与词汇诊断
+
+见 tensor_scr/locate_v95。先核验 SOURCES、INPUTS、scr9501 下 SHA256SUMS 与 REMOTE、ANALYSIS。五份留出均已使用。97_initial 分母错误，读97.txt。实际预测位置见EXAMPLES.md，勿把参考位置的词当成模型预测地址。新读法使用全词表，非自由生成。

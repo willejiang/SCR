@@ -1,0 +1,24 @@
+C 288 before after gains regressions 227 288 61 0
+C 92 before after gains regressions 47 47 0 0
+C 380 before after gains regressions 274 335 61 0
+joint 66 190
+joint 98 190
+repair 1  �  views
+repair 1  created  reflect
+repair 3  past  online
+D 288 before after gains regressions 227 288 61 0
+D 92 before after gains regressions 47 47 0 0
+D 380 before after gains regressions 274 335 61 0
+joint 59 190
+joint 93 190
+repair 1  �  views
+repair 1  created  reflect
+repair 3  past  online
+E 288 before after gains regressions 226 288 62 0
+E 92 before after gains regressions 48 48 0 0
+E 380 before after gains regressions 274 336 62 0
+joint 60 190
+joint 94 190
+repair 1  �  views
+repair 1  created  reflect
+repair 3  past  online

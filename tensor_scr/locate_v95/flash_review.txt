@@ -1,0 +1,19 @@
+- **B16 蒸馏数据的泄漏/依赖风险**：`data` 被 B16 模型 `no_grad` 生成后供后续 C/D/E 复用，若 B16 与后续模型共享 `q`/`last`（`q.adapter` 状态、`begin=23`）且 B16 未严格独立，存在目标泄漏；且 teacher 输出未 detach 到驱动后续训练前先 `torch.no_grad()` 已限制，但 `data[8][j:j+64].float()` 的切片索引需确认与 batch 对齐。
+- **`q.adapter` 全局可变状态**：`fit` 中每次 `q.adapter=getattr(m,'lora',None)`，在 smoke 与正式循环间、以及 E 之前/之后的特征缓存 `features()` 会受残留 adapter 影响；尤其 B8/B16/B24/C/D 阶段 `q.adapter=None` 但 E 缓存特征若未重建或复用会错配。
+- **`features` 中 E 分支路径依赖 `q.call` 与 `q.e`**：E 通过 `q.call` 重放，若 `q.adapter` 未安装/已清零，`replay mae` 断言 在 i==0 只能检测首步，后续 step 无一致性检查；且 `h` 与 `b[0]` 的比较只在首步，训练中 adapter 漂移无法察觉。
+- **梯度风险 — `clip_grad_norm_` 只检查首步非零**：仅 i==0 断言若干参数梯度 >0；后续若某些模块（如 `rel`、`pack`、`lora`）梯度消失/为 0，不会触发；`error_if_nonfinite=True` 只捕获 NaN/Inf 而非为零。
+- **`loss` 多任务权重固定，无梯度归一化**：`2*rec`、`10*var`、`.25*objective`、`2*KL` 与 CE 相加，未按有效 token 数归一；`KL` 用 `batchmean` 而 CE 用 `mean` 口径不同，尺度漂移时梯度被某一项主导的风险。
+- **`F.kl_div` 输入未 detach 目标**：`t[w]` 来自 `b[11:13]`（teacher 输出），若其 requires_grad（`data` 由 B16 无 grad 生成通常不需要，但 `torch.cat`/切片后未显式 detach），反向会回传到 teacher 参数，污染 B16。
+- **`v` 掩码与 `mask=v&(r>0)` 的一致性问题**：`ptr` 只在 `mask` 上计 CE，但 `hit` 用 `~mask` 视为通过；若 `r>0` 与有效样本定义不一致，指标与损失目标错位；`v` 被用于 `masked_fill` 与 `cross_entropy(a[v],...)`，`v` 形状/类型需确认不引入广播隐患。
+- **`hit` 全 batch `all(1)` 计算正确性**：`~v` 参与 `all`，padding 位置恒真，但 `ptr.argmax` 对 padding 未约束；smoke 门 `hit.all()` 可能因 padding 全真而早停。
+- **`data` 复用与 teacher 列对齐**：B16 后 `data=(*data, teacher...)`，只在非 smoke 下追加；`features`/`step` 用 `b[7],b[8]` 等索引依赖顺序，若某分支 `data` 未追加（smoke 内 B16 后 `data` 已追加，但 B8 prior 无），索引错位风险。
+- **checkpoint 一致性**：`load_state_dict` 恢复 `model/opt/gen/rng`，但未恢复 `torch.cuda` 当前 device 状态、`torch.set_num_threads` 已固定、`q.adapter` 未随 checkpoint 恢复（E 恢复需重设 `q.adapter=m.lora`，代码在 `fit` 开头设了，但 `features` 在 `fit` 外调用时依赖 `q.adapter` 全局）。
+- **`native` 输出 reshape 假设**：`reshape(-1,2,2)` 依赖 `prompts` 长度与 `torch.cat` 顺序，若 batch 尾部不整除 16 或 `rows` 顺序变化易错位。
+- **`infer_all` 中 `res=evaluate(...)` 与 `role/head` 写入**：`update(role=...,head=...)` 若与 `evaluate` 返回键冲突会静默覆盖；`latent` 半精度存储可能引入精度损失用于后续分析。
+- **`last=copy.copy(q)` 浅拷贝**：`copy.copy` 共享内部模块/权重引用，`last.begin=23` 修改可能影响 `q` 若实现非纯属性；`q.adapter` 在 `last` 与 `q` 间共享同一引用，E 阶段会互相污染。
+- **`smoke` 早停只看 `hit` 与 `rec<.12` 但 loss 未检查**：可能以高 loss/异常梯度通过 gate；`rec` 仅 D/E 有值，B 分支 `rec=0`，`rec<.12` 恒真，gate 退化为仅 `hit.all()`。
+- **`step` 中 `u[3].sum(1)/v.sum(1)-.18` 方差项**：对不在超参目标内的统计量硬编码，且 `u[3]` 形状/含义未校验，可能产生退化（除零/常数惩罚）或错误梯度。
+- **`cache` 内 `tag` 构造 `[a[k]+[0]*(M-len(a[k]))]`**：假设 `len(a[k])<=M`，超长会负零截断/越界；`pool` 索引 `j+90-len(a['ids'])` 依赖长度对齐，越界未校验。
+- **`hook` 捕获层索引 `(8,16,23)` 硬编码**：模型结构变更或 `Grain` 层数变化时静默取错层，`pad(t[i])` 依赖 `90-x.shape[1]` 非负，越界出错或静默错配。
+- **`torch.manual_seed` 与 `Generator` 混用**：`fit` 内 `torch.manual_seed(9101)` 重置全局 CPU RNG，但 `ids` 采样用 `gen`（cuda），checkpoint 未存 `gen` 之外的 Python/numpy RNG，`native` 等随机性不可复现；`torch.set_rng_state` 恢复可能与已消费的 `gen` 不一致。
+- **`evaluate` 内可能调用带 grad 路径**：`infer_all` 在 `no_grad` 下调用 `evaluate`，但 `features` 中 `q.call` 是否在 `no_grad` 内合理需确认，否则 `q` 权重被 `eval` 修改。

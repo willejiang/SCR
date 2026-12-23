@@ -1,0 +1,44 @@
+C 305 before after gains regressions 226 305 79 0
+C 75 before after gains regressions 44 70 26 0
+C 380 before after gains regressions 270 375 105 0
+joint 66 190
+joint 113 190
+repair 2  chính  ideal
+repair 5  controlled  checked
+repair 6  bây  system
+len 1 305 226 305
+len 2 58 38 58
+len 3 9 4 9
+len 4 5 2 3
+len 5 3 0 0
+multi 26  e Belle  e-mail  e-mail
+multi 29  Old苦恼  Thali  Thali
+multi 35  P classified  Movers  Movers
+multi 74 最受ff-t  Ecogas  Ecogas
+multi 88 שם第安多 印第安路 印第安人
+D 305 before after gains regressions 226 305 79 0
+D 75 before after gains regressions 44 70 26 0
+D 380 before after gains regressions 270 375 105 0
+joint 65 190
+joint 116 190
+repair 2  chính  ideal
+repair 5  controlled  checked
+repair 6  bây  system
+len 1 305 226 305
+len 2 58 38 58
+len 3 9 4 9
+len 4 5 2 3
+len 5 3 0 0
+E 305 before after gains regressions 226 305 79 0
+E 75 before after gains regressions 45 70 25 0
+E 380 before after gains regressions 271 375 104 0
+joint 73 190
+joint 127 190
+repair 2  chính  ideal
+repair 5  controlled  checked
+repair 6  bây  system
+len 1 305 226 305
+len 2 58 39 58
+len 3 9 4 9
+len 4 5 2 3
+len 5 3 0 0

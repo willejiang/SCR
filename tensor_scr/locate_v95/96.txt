@@ -1,0 +1,29 @@
+words n 382 postpack,prepack,oracle_length,length_correct 288 290 290 381
+words n 287 postpack,prepack,oracle_length,length_correct 222 222 222 287
+words n 95 postpack,prepack,oracle_length,length_correct 66 68 68 94
+both words 113 joint 62 of 191
+both words 115 joint 65 of 191
+both words 115 joint 65 of 191
+lost in pack 3 gained 1
+weblog-blogspot.com_marketview_20060625150800_ENG_20060625_150800-0004 Which essentially sounds like he 's worried that Bill or Melinda are going to die soon .
+gold Bill AGENT going other sounds
+A going sounds
+B8 pair going open Bill AGENT going address going
+B16 pair going open Bill AGENT die address die
+B24 pair sounds open Bill PATIENT worried address worried
+C pair going open Bill AGENT � address worried
+D pair going open Bill AGENT go address going
+E pair going open Bill AGENT go address going
+prepack gold length  Bill
+prepack gold length  go
+reviews-332068-0002 his clinic is very very dirty he is a real disaster to go totally not organized for every step he take .
+gold real ATTR disaster other clinic
+A disaster clinic
+B8 pair disaster open real ATTR disaster address disaster
+B16 pair disaster open real ATTR disaster address disaster
+B24 pair disaster open real CLAUSE disaster address disaster
+C pair disaster open real ATTR debt address disaster
+D pair disaster open real ATTR debt address disaster
+E pair disaster open real OTHER debt address disaster
+prepack gold length  real
+prepack gold length  debt
