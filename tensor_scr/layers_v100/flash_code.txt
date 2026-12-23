@@ -1,0 +1,8 @@
+静态审查发现以下风险：
+
+1. **对照公平性**：`cache`末尾`attach(...,9101)`硬编码种子，与`fit`实际seed无关；`decoder`中`load_d(9101,...)`与`Reader`加载`C9101.pt`均固定用9101，跨seed对照存在读取同一基线的偏倚。
+2. **层读取**：`mixture`中S分支`weights.flip(0)`、`mean`、`uniform`在`evaluate100`中改写`m.mode`但未复位，若异常中断会影响后续评估；`decode`返回的`res['merge']=u[3]`依赖encode第4元组，与`z,rp...`打包顺序强耦合，易错位。
+3. **公平性**：`fit`中`params`过滤`'alpha'`后，E/S的alpha单独分组lr=0.02，与A-D学习率不一致；`smoke`早停条件`hit.all() and rec<.12`在E/S与A-D判定口径相同，但alpha初始化不同，门控通过率可能不对等。
+4. **层读取**：`encode`里`tail(m)`与`tail(v.float()-prev(m))`若m为float且含prob梯度项，padding mask可能被破坏，导致读取位置泄漏。
+5. **公平性**：`evaluate100`仅对S追加swap/mean/uniform，E仅uniform，A-D无变体，对照维度不对称，结论不可直接横比。
+6. **数值**：`H`为fp16存储，`layer_norm`后half可能溢出，`.amax`断言不覆盖NaN梯度路径。

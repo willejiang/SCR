@@ -222,3 +222,8 @@ tensor_scr/key_v94 先核验 INPUTS、SOURCES、ANALYSIS、scr9401 与 scr9402 �
 ## v95–99 读取与词汇诊断
 
 见 tensor_scr/locate_v95。先核验 SOURCES、INPUTS、scr9501 下 SHA256SUMS 与 REMOTE、ANALYSIS。五份留出均已使用。97_initial 分母错误，读97.txt。实际预测位置见EXAMPLES.md，勿把参考位置的词当成模型预测地址。新读法使用全词表，非自由生成。
+
+
+## v100 冻结层读取
+
+见 tensor_scr/layers_v100，核验 INPUTS、SOURCES、scr10002 下 SHA256SUMS 与 REMOTE、ANALYSIS。A 仍有预训练嵌入和双向网络。S 是 E 的分路变体。按句抽样，两个种子不当独立题。不可复用已测留出调参。

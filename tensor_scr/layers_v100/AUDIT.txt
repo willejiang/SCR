@@ -1,0 +1,24 @@
+9101 A 2444 R P RP lexical RPlex 1496 1318 914 2417 908 role only wrong,head only wrong,both wrong 404 582 544
+9101 B 2444 R P RP lexical RPlex 1907 1856 1528 2420 1519 role only wrong,head only wrong,both wrong 328 379 209
+9101 C 2444 R P RP lexical RPlex 1916 1891 1554 2419 1543 role only wrong,head only wrong,both wrong 337 362 191
+9101 D 2444 R P RP lexical RPlex 1870 1727 1425 2421 1416 role only wrong,head only wrong,both wrong 302 445 272
+9101 E 2444 R P RP lexical RPlex 1929 1896 1591 2421 1577 role only wrong,head only wrong,both wrong 305 338 210
+9101 S 2444 R P RP lexical RPlex 1955 1970 1655 2420 1641 role only wrong,head only wrong,both wrong 315 300 174
+9101 E A gains R P RP 597 776 865 losses 164 198 188
+9101 S E gains R P RP 171 216 269 losses 145 142 205
+9101 S Sswap gains R P RP 58 102 122 losses 69 62 92
+9101 S Smean gains R P RP 28 43 53 losses 40 36 54
+9101 E Euniform gains R P RP 115 131 193 losses 55 84 93
+TV distance 0.4646123945713043
+9102 A 2444 R P RP lexical RPlex 1494 1339 933 2416 925 role only wrong,head only wrong,both wrong 406 561 544
+9102 B 2444 R P RP lexical RPlex 1943 1885 1582 2416 1567 role only wrong,head only wrong,both wrong 303 361 198
+9102 C 2444 R P RP lexical RPlex 1890 1883 1531 2419 1516 role only wrong,head only wrong,both wrong 352 359 202
+9102 D 2444 R P RP lexical RPlex 1777 1725 1356 2416 1346 role only wrong,head only wrong,both wrong 369 421 298
+9102 E 2444 R P RP lexical RPlex 2020 1921 1669 2417 1655 role only wrong,head only wrong,both wrong 252 351 172
+9102 S 2444 R P RP lexical RPlex 1992 1901 1635 2418 1623 role only wrong,head only wrong,both wrong 266 357 186
+9102 E A gains R P RP 652 742 881 losses 126 160 145
+9102 S E gains R P RP 118 158 190 losses 146 178 224
+9102 S Sswap gains R P RP 42 68 80 losses 51 49 64
+9102 S Smean gains R P RP 19 31 35 losses 24 32 36
+9102 E Euniform gains R P RP 108 136 184 losses 41 67 77
+TV distance 0.39198362827301025

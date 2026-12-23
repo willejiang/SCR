@@ -1,0 +1,9 @@
+exact parameter tensors 45 45 max diff 0.0
+nominal params 616465
+A 28.15
+B 28.425
+C 28.32
+D 27.759999999999998
+E 29.715
+S 36.765
+total seconds 358.27

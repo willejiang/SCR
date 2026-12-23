@@ -1,0 +1,65 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\title{Which Layers Help Structured Concept Reading?\\A Controlled Study of Roles and Pointers}
+\author{Structured Concept Representation Project\\Technical report \quad v95--v100}
+\begin{document}
+\maketitle
+\begin{abstract}
+On 2,444 dependencies from 673 English and Chinese sentences, learned mixing of 24 frozen Qwen layers improved joint role and pointer accuracy from 37.79\% with input embeddings to 66.69\%. Separate mixtures reached 67.31\%, but the gain reversed across two seeds. We also show how an inaccurate lexical decoder can hide usable information in continuous records.
+\end{abstract}
+\section{Separating three sources of error}
+Our longer-term goal is to make a structured continuous record the unit of autoregressive prediction. An intermediate diagnostic asks whether a trained reader can recover the content of a record and identify its internal relationships. A failure to print a word can obscure a correct link. Conversely, an exact transcription can coexist with the wrong link. We therefore measure word recovery, role classification and unrestricted head selection separately. All experiments here are text autoencoding probes with given word boundaries. They do not test autonomous reasoning or generation of a new record.
+
+\paragraph{The readout correction.}
+In v95, a supervised probe over layer 16 identified the head on 78.40\% of 574 selected dependencies. The original CRP model identified 73.34\%, while just 34.32\% passed the stricter test requiring the correct role, address and both decoded endpoints. This difference conflates several causes. In v96, bypassing content packing recovered 290 of 382 words versus 288 through packing. In v97, encoding every vocabulary item with the same content encoder and matching in its output space recovered 288 of 288 single-piece words, up from 227. In v98, a blockwise extension recovered 70 of 75 multi-piece words, up from 44. In v99, holding the encoder fixed and comparing CPU readers on 190 new sentences improved strict recovery from 55 to 107 relations. Of the 83 remaining failures, 81 involved role or address errors. Each stage used different sentences.
+
+\paragraph{Why the inverse works.}
+The frozen lexical encoder reduces each piece to 32 coordinates and stores positions $j,j+4,j+8$ through a shared affine map in block $j$ for $1\leq j\leq4$. For words of two to four pieces, one active piece contributes to each occupied block. After undoing the learned affine part of layer normalization, orthogonal projection away from the constant direction and the block bias leaves a scaled signal. Cosine search against the corresponding projected vocabulary removes the scale. For one piece we match complete encoded words. We use the learned length predictor and retain the older neural decoder above four pieces, where contributions can overlap. This is approximate full-vocabulary retrieval, with a computational cost. It is evaluated on encoded text.
+
+\section{Controlled contextualization experiment}
+\paragraph{Common path.}
+Every condition uses the same Qwen2.5-0.5B-Instruct embedding table, the same frozen v91 content encoder and v92 length head, learned word positions, and a two-layer trainable bidirectional Transformer of width 128. Each word carries 128 content scalars and 32 each for role $R$, identity key $K$ and pointer query $P$. Two adjacent words may share one 256-dimensional content record, retaining distinct headers. The grouping mask is additional. A role head reads $R_i$. A pointer head scores every valid word $j$ by $\langle W_q P_i,W_k K_j\rangle/4$ with affine projections. No reference address restricts search.
+\paragraph{Experimental variable.}
+A uses the mean input embedding per word. B, C and D use frozen contextual states at depths 8, 16 and 24. We average subpieces per word and apply layer normalization. Layer 24 includes the backbone's final RMS normalization. E learns global weights over these 24 normalized hidden layers,
+\[
+ h_i=\sum_{\ell=1}^{24} \mathrm{softmax}(\alpha)_\ell h_{i,\ell}.
+\]
+S, a nested control, learns separate mixtures for $R$ and $(K,P)$. The same trainable Transformer runs twice. Their mean output determines grouping. The two streams supply their respective header fields. Exchanging the learned mixtures at evaluation tests whether the learned assignment matters. Replacing both mixtures by their mean removes specialization. These weights are global across sentences.
+
+\paragraph{Data and controls.}
+We reused 3,200 training sentences and locked 400 English EWT development sentences and 273 Chinese CFL original test sentences from Universal Dependencies release 2.16. We removed exact normalized word-string overlaps with v93--99. The Chinese corpus contains learner writing. Sentence lengths are 10--30 UD words. The evaluation includes every selected subject, object and adjectival or numerical modifier. Simplified role labels approximate syntax. They need not agree with semantic agency. Training also supervises additional roles, content reconstruction, grouping and the v94 edit objective. All arms share two initialization and minibatch seeds, 9101 and 9102. The lexical components use the same frozen checkpoint in both. The gate requires fitting all eight training graphs and reconstruction loss below 0.12. Each run restarts for 1,200 AdamW steps of 40 examples at 0.0015, with a 0.02 learning rate for mixture logits. Matching updates leaves different compute costs.
+
+\section{Results}
+\begin{table}[h]
+\centering
+\caption{Mean percentage over two paired seeds. Joint requires correct role and exact head. Strict adds exact recovery of both words. Time excludes feature caching and evaluation.}
+\begin{tabular}{lrrrrr}
+\toprule
+Input & Role & Pointer & Joint & Strict & T4 seconds\\
+\midrule
+A Embedding &61.17&54.36&37.79&37.50&28.2\\
+B Layer 8 &78.76&76.53&63.63&63.13&28.4\\
+C Layer 16 &77.86&77.21&63.11&62.58&28.3\\
+D Layer 24 &74.61&70.62&56.89&56.51&27.8\\
+E Shared mixture &80.79&78.09&66.69&66.12&29.7\\
+S Split mixtures &80.75&79.19&67.31&66.78&36.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+We averaged per-edge correctness across seeds and resampled sentences in pairs 4,000 times, recomputing denominators. E improved joint accuracy over A by 28.91 percentage points (descriptive 95\% interval 26.93 to 30.90), and over B by 3.07 points (1.62 to 4.58). Intervals ignore document clustering, multiple comparisons and seed uncertainty. At distances of four or more words (384 edges), A and E reached 24.74\% and 57.94\%. English joint accuracy was 41.39\% versus 73.16\% and Chinese accuracy was 32.34\% versus 56.93\%. Differences across corpora confound language with genre and annotation.
+
+\paragraph{Functional specialization.}
+Both shared mixtures gave the largest weight to layer 16. In S, layers 9 and 18 were the two strongest for role, while layer 16 led for addressing in both seeds. Swapping the streams reduced pointer accuracy by 1.21 points but raised role accuracy by 0.41. Replacing both by their mean produced 67.35\% joint accuracy. S beat E by 64 edges for one seed and lost by 34 for the other. The average gain was 0.61 points ($-0.61$ to $1.85$). Replacing E's weights by a uniform mixture reduced joint accuracy to 62.46\%. The evidence supports learning the mixture. Separate inference streams still lack a reproducible joint advantage.
+
+\paragraph{Interpreting failures.}
+In the clause \emph{Fallujah was closed Tuesday in a general strike}, S identified the link to \emph{closed} but assigned the active subject label. E recovered both fields (seed 9101). Across the two E runs, 557 decisions missed only the role, 689 only the address, and 382 both. A further 28 correct edges failed exact lexical recovery. These are repeated decisions on 2,444 dependencies. Syntactic disagreement can include plausible alternative analyses.
+
+\paragraph{Limitations and next step.}
+These results quantify the incremental value of contextualized pretrained states with this reader. The embedding table is itself pretrained, and we did not train an equally large random backbone control. The result cannot isolate pretraining from extra computation. A useful next experiment would train separate input mixtures and merge them for inference, evaluating address errors on new, manually checked attachment contrasts.
+
+\paragraph{Reproducibility.}
+The directory \texttt{tensor\_scr/layers\_v100} contains the protocol, training code, readout implementation and examples. The backbone revision is pinned in \texttt{back.py}. Data sources are \href{https://github.com/UniversalDependencies/UD_English-EWT/tree/r2.16}{English EWT} and \href{https://github.com/UniversalDependencies/UD_Chinese-CFL/tree/r2.16}{Chinese CFL}. This is a project report.
+\end{document}
