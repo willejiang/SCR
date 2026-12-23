@@ -1,0 +1,5 @@
+4c00aca285e0f3845bd811dd1fb61a67322bebf5d0317af005d774d167f50c52  ../concept_v75_80/raw/en_train.conllu
+4d1c91109b90deb44037387b67337683f3dd8372dd6e2e09a63eaceccfea6a7e  ../concept_v75_80/raw/zh_train.conllu
+c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539  ../reason_v5/qwen/tokenizer.json
+860568023b5138d6580ee0a05ac98abd07d8b5a0dfbb1e6bb00e6860e45aa5e1  ../roles_v90/data.json
+445c65dc7fbfbf860bc048374e413cafa3042837990f639d226ff67eeb310dc0  ../roles_v90/ANALYSIS.sha256

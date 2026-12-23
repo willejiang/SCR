@@ -1,0 +1,6 @@
+# Supplement during training, prior to opening any predictions
+Use the 48 binary probes again in CPU float32. Move the choice to position four by asking the model to supply the entire answer phrase (" The answer is ..." / "正确答案是..."). Native sees the first three shared tokens, parallel model sees only the question. Compare forced preference, both rephrasings, fact sensitivity and agreement conditional on native success. This reuses questions, no independent replication. Also quantify unconstrained four-token match to the expected answer format. Exact match can penalize acceptable alternatives.
+
+Is the message an accurate first prediction? Read the actual frozen final norm + LM head at the bridge depths on the first 24 held-out prefixes in each language, seed 8701, B/C/E. Score the first draft versus that prefix's CPU-native next token. Collect actual signal gates. At the very first bridge depth no earlier message is available. Use a wrapper to capture reads without changing the logits or the original checkpoint. No training or selection.
+
+Free-generation blind rating by Flash per pre-registration. 0 inconsistent/incoherent, 1 partial, 2 adequate for each of two judgments, local fluency and same meaning as greedy native. A different plausible continuation can receive good fluency and poor agreement. Short text and a single judge only.
